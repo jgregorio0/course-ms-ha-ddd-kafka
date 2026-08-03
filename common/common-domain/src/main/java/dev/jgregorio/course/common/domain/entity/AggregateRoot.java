@@ -1,4 +1,4 @@
-package dev.jgregorio.course.domain.entity;
+package dev.jgregorio.course.common.domain.entity;
 
 public abstract class AggregateRoot<ID> extends BaseEntity<ID> {
 

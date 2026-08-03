@@ -1,4 +1,4 @@
-package dev.jgregorio.course.domain.valueobject;
+package dev.jgregorio.course.common.domain.valueobject;
 
 public enum OrderStatus {
     PENDING,

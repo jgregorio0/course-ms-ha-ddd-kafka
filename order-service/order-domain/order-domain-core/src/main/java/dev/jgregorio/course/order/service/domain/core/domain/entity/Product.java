@@ -1,0 +1,25 @@
+package dev.jgregorio.course.order.service.domain.core.domain.entity;
+
+
+import dev.jgregorio.course.common.domain.entity.BaseEntity;
+import dev.jgregorio.course.common.domain.valueobject.Money;
+import dev.jgregorio.course.common.domain.valueobject.ProductId;
+
+public class Product extends BaseEntity<ProductId> {
+
+    private String name;
+    private Money price;
+
+    public Product(String name, Money price) {
+        this.name = name;
+        this.price = price;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Money getPrice() {
+        return price;
+    }
+}
