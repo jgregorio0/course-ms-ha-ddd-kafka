@@ -1,4 +1,4 @@
-package dev.jgregorio.course.domain;
+package dev.jgregorio.course.domain.entity;
 
 import java.util.Objects;
 
