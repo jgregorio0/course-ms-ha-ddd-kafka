@@ -22,4 +22,9 @@ public class Product extends BaseEntity<ProductId> {
     public Money getPrice() {
         return price;
     }
+
+    public void updateNameAndPrice(Product product) {
+        this.name = product.getName();
+        this.price = product.getPrice();
+    }
 }
