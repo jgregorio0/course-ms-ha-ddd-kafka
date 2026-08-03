@@ -13,5 +13,27 @@
 
     <properties>
     </properties>
+    <dependencies>
+        <dependency>
+            <groupId>dev.jgregorio.course</groupId>
+            <artifactId>order-domain-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.jgregorio.course</groupId>
+            <artifactId>order-domain-application</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.jgregorio.course</groupId>
+            <artifactId>order-application</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.jgregorio.course</groupId>
+            <artifactId>order-data-access</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.jgregorio.course</groupId>
+            <artifactId>order-messaging</artifactId>
+        </dependency>
+    </dependencies>
 
 </project>
