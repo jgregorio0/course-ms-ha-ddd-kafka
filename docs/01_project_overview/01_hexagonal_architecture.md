@@ -1,5 +1,7 @@
 # Hexagonal architecture
 
+Isolate the core domain.
+
 ## Ports (Interfaces)
 
 A **Port** is an entry or exit point defined by the application core. In object-oriented programming, a port is
@@ -28,16 +30,17 @@ ports.
 
 1. **Primary (Inbound / Driving) Adapters:**
 
-- Convert external triggers (HTTP requests, CLI commands, gRPC calls, MQ messages) into calls to the core's **Primary
-  Ports**.
-- Examples:
-    - A FastAPI / Express.js controller that receives HTTP POST requests and invokes `OrderService.create_order()`.
-    - A CLI tool that calls the business logic service.
+    - Convert external triggers (HTTP requests, CLI commands, gRPC calls, MQ messages) into calls to the core's *
+      *Primary
+      Ports**.
+    - Examples:
+        - A FastAPI / Express.js controller that receives HTTP POST requests and invokes `OrderService.create_order()`.
+        - A CLI tool that calls the business  logic service.
 
 2. **Secondary (Outbound / Driven) Adapters:**
 
-- Implement the **Secondary Ports** defined by the application core to communicate with external technologies.
-- Examples:
-    - `PostgresOrderRepository` implementing `OrderRepositoryPort` using SQLAlchemy or raw SQL.
-    - `StripePaymentAdapter` implementing `PaymentGatewayPort`.
-    - `SendGridEmailAdapter` implementing `NotificationPort`.
+    - Implement the **Secondary Ports** defined by the application core to communicate with external technologies.
+    - Examples:
+        - `PostgresOrderRepository` implementing `OrderRepositoryPort` using SQLAlchemy or raw SQL.
+        - `StripePaymentAdapter` implementing `PaymentGatewayPort`.
+        - `SendGridEmailAdapter` implementing `NotificationPort`.

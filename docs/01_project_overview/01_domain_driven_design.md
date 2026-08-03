@@ -9,5 +9,5 @@
 4. Domain Services: Logic that belongs to the core business domain but doesn't naturally fit inside a single Entity or
    Value Object.
 5. Application Services: Orchestrators that sit outside the domain core (acting as Primary Ports). They handle
-   application workflow, transactions, and security without containing core business logic.
+   application workflow, validations, mappings, transactions, and security without containing core business logic.
 6. Domain Events: Record of something meaningful that happened within the domain (e.g., OrderPlaced, PaymentFailed).
