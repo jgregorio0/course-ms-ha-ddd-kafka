@@ -29,6 +29,7 @@ public class Order extends AggregateRoot<OrderId> {
     private TrackingId trackingId;
     private OrderStatus status;
     private List<String> failures;
+    private OrderPreferences preferences;
 
     public void initializeOrder() {
         setId(new OrderId(UUID.randomUUID()));
@@ -103,7 +104,7 @@ public class Order extends AggregateRoot<OrderId> {
     }
 
     private void updateFailureMessage(List<String> failures) {
-        if (failures == null) {
+        if (this.failures == null) {
             this.failures = new ArrayList<>();
         }
         this.failures.addAll(failures);
@@ -114,5 +115,9 @@ public class Order extends AggregateRoot<OrderId> {
             throw new OrderDomainException("Order status must be cancelling or pending for cancel");
         }
         status = OrderStatus.CANCELLED;
+    }
+
+    public void updatePreferences(OrderPreferences preferences) {
+        this.preferences = preferences;
     }
 }
