@@ -6,5 +6,5 @@ import java.util.Optional;
 
 public interface RestaurantRepository {
 
-    Optional<Restaurant> findByRestaurantInformation(Restaurant restaurant);
+    Optional<Restaurant> findByRestaurant(Restaurant restaurant);
 }

@@ -53,7 +53,7 @@ public class OrderCreateHelper {
 
     private Restaurant checkRestaurant(CreateOrderCommand command) {
         Restaurant restaurant = orderDataMapper.createOrderCommandToRestaurant(command);
-        Optional<Restaurant> found = restaurantRepository.findByRestaurantInformation(restaurant);
+        Optional<Restaurant> found = restaurantRepository.findByRestaurant(restaurant);
         if (found.isEmpty()) {
             log.warn("Restaurant with id [{}] not found", command.getRestaurantId());
             throw new OrderDomainException(String.format("Restaurant with id [%s] not found", command.getRestaurantId()));

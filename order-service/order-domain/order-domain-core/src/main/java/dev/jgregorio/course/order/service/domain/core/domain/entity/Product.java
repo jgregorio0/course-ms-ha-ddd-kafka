@@ -5,14 +5,13 @@ import dev.jgregorio.course.common.domain.entity.BaseEntity;
 import dev.jgregorio.course.common.domain.valueobject.Money;
 import dev.jgregorio.course.common.domain.valueobject.ProductId;
 
-import java.util.UUID;
-
 public class Product extends BaseEntity<ProductId> {
 
     private String name;
     private Money price;
 
-    public Product(String name, Money price) {
+    public Product(ProductId id, String name, Money price) {
+        super.setId(id);
         this.name = name;
         this.price = price;
     }

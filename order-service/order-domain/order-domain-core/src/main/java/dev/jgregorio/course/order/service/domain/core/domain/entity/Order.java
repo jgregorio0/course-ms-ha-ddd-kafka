@@ -67,7 +67,7 @@ public class Order extends AggregateRoot<OrderId> {
             validateItemPrice(orderItem);
             return orderItem.getSubtotal();
         }).reduce(Money.ZERO, Money::add);
-        if (price.equals(orderItemsTotal)) {
+        if (!price.equals(orderItemsTotal)) {
             throw new OrderDomainException(
                     String.format("Total price [%s] must be equal to order items total [%s]", price.getAmount(), orderItemsTotal.getAmount()));
         }
