@@ -7,6 +7,7 @@ import dev.jgregorio.course.common.domain.valueobject.RestaurantId;
 import dev.jgregorio.course.order.service.domain.application.dto.create.CreateOrderCommand;
 import dev.jgregorio.course.order.service.domain.application.dto.create.CreateOrderResponse;
 import dev.jgregorio.course.order.service.domain.application.dto.create.OrderAddress;
+import dev.jgregorio.course.order.service.domain.application.dto.track.TrackOrderResponse;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.Order;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.OrderItem;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.Product;
@@ -57,6 +58,14 @@ public class OrderDataMapper {
         return CreateOrderResponse.builder()
                 .orderTrackingId(order.getTrackingId().getValue())
                 .status(order.getStatus())
+                .build();
+    }
+
+    public TrackOrderResponse orderToTrackOrderResponse(Order order) {
+        return TrackOrderResponse.builder()
+                .orderTrackingId(order.getTrackingId().getValue())
+                .status(order.getStatus())
+                .failures(order.getFailures())
                 .build();
     }
 }
