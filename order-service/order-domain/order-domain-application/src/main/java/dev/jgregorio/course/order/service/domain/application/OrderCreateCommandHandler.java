@@ -3,6 +3,7 @@ package dev.jgregorio.course.order.service.domain.application;
 import dev.jgregorio.course.order.service.domain.application.dto.create.CreateOrderCommand;
 import dev.jgregorio.course.order.service.domain.application.dto.create.CreateOrderResponse;
 import dev.jgregorio.course.order.service.domain.application.mapper.OrderDataMapper;
+import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.payment.OrderCreatedPaymentRequestMessagePublisher;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.CustomerRepository;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.OrderRepository;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.RestaurantRepository;
@@ -26,48 +27,15 @@ import java.util.UUID;
 @AllArgsConstructor
 public class OrderCreateCommandHandler {
 
-    private final OrderDomainService orderDomainService;
-    private final OrderRepository orderRepository;
-    private final CustomerRepository customerRepository;
-    private final RestaurantRepository restaurantRepository;
+    private final OrderCreateHelper orderCreateHelper;
     private final OrderDataMapper orderDataMapper;
+    private final OrderCreatedPaymentRequestMessagePublisher orderCreatedPaymentRequestMessagePublisher;
 
 
-    @Transactional
     public CreateOrderResponse create(CreateOrderCommand command) {
-        checkCustomer(command.getCustomerId());
-        Restaurant restaurant = checkRestaurant(command);
-        Order order = orderDataMapper.createOrderCommandToOrder(command);
-        OrderCreatedEvent orderCreatedEvent = orderDomainService.initiate(order, restaurant);
-        Order savedOrder = saveOrder(order);
-        log.info("Order with id [{}] created", savedOrder.getId().getValue());
-        return orderDataMapper.orderToCreateOrderResponse(savedOrder);
-    }
-
-    private Order saveOrder(Order order) {
-        Order saved = orderRepository.save(order);
-        if (saved == null) {
-            throw new OrderDomainException("Could not save order");
-        }
-        log.info("Order with id [{}] saved", saved.getId().getValue());
-        return saved;
-    }
-
-    private Restaurant checkRestaurant(CreateOrderCommand command) {
-        Restaurant restaurant = orderDataMapper.createOrderCommandToRestaurant(command);
-        Optional<Restaurant> found = restaurantRepository.findByRestaurantInformation(restaurant);
-        if (found.isEmpty()) {
-            log.warn("Restaurant with id [{}] not found", command.getRestaurantId());
-            throw new OrderDomainException(String.format("Restaurant with id [%s] not found", command.getRestaurantId()));
-        }
-        return found.get();
-    }
-
-    private void checkCustomer(@NotNull UUID customerId) {
-        Optional<Customer> customer = customerRepository.findById(customerId);
-        if (customer.isEmpty()) {
-            log.warn("Customer with id [{}] not found", customerId);
-            throw new OrderDomainException(String.format("Customer with id [%s] not found", customerId));
-        }
+        OrderCreatedEvent event = orderCreateHelper.persistOrder(command);
+        log.info("Order with id [{}] created", event.getOrder().getId().getValue());
+        orderCreatedPaymentRequestMessagePublisher.publish(event);
+        return orderDataMapper.orderToCreateOrderResponse(event.getOrder());
     }
 }
