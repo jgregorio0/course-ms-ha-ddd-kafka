@@ -5,7 +5,11 @@ import dev.jgregorio.course.common.domain.entity.BaseEntity;
 import dev.jgregorio.course.common.domain.valueobject.Money;
 import dev.jgregorio.course.common.domain.valueobject.OrderId;
 import dev.jgregorio.course.order.service.domain.core.domain.valueobject.OrderItemId;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 
+@Builder
+@AllArgsConstructor
 public class OrderItem extends BaseEntity<OrderItemId> {
 
     private OrderId orderId;
@@ -13,15 +17,6 @@ public class OrderItem extends BaseEntity<OrderItemId> {
     private final int quantity;
     private final Money price;
     private final Money subtotal;
-
-    public OrderItem(OrderItemId orderItemId, Product product, int quantity, Money price, Money subtotal) {
-        // TODO replace with builder
-        super.setId(orderItemId);
-        this.product = product;
-        this.quantity = quantity;
-        this.price = price;
-        this.subtotal = subtotal;
-    }
 
     public OrderId getOrderId() {
         return orderId;

@@ -7,11 +7,17 @@ import dev.jgregorio.course.order.service.domain.core.domain.exception.OrderDoma
 import dev.jgregorio.course.order.service.domain.core.domain.valueobject.OrderItemId;
 import dev.jgregorio.course.order.service.domain.core.domain.valueobject.StreetAddress;
 import dev.jgregorio.course.order.service.domain.core.domain.valueobject.TrackingId;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+@Builder
+@AllArgsConstructor
+@Getter
 public class Order extends AggregateRoot<OrderId> {
 
     private final CustomerId customerId;
@@ -23,51 +29,6 @@ public class Order extends AggregateRoot<OrderId> {
     private TrackingId trackingId;
     private OrderStatus status;
     private List<String> failures;
-
-    public Order(OrderId orderId, List<String> failures, TrackingId trackingId, OrderStatus status, List<OrderItem> items, Money price, StreetAddress deliveryAddress, RestaurantId restaurantId, CustomerId customerId) {
-        // TODO use builder or factory
-        super.setId(orderId);
-        this.failures = failures;
-        this.status = status;
-        this.trackingId = trackingId;
-        this.items = items;
-        this.price = price;
-        this.deliveryAddress = deliveryAddress;
-        this.restaurantId = restaurantId;
-        this.customerId = customerId;
-    }
-
-    public CustomerId getCustomerId() {
-        return customerId;
-    }
-
-    public RestaurantId getRestaurantId() {
-        return restaurantId;
-    }
-
-    public StreetAddress getDeliveryAddress() {
-        return deliveryAddress;
-    }
-
-    public Money getPrice() {
-        return price;
-    }
-
-    public List<OrderItem> getItems() {
-        return items;
-    }
-
-    public TrackingId getTrackingId() {
-        return trackingId;
-    }
-
-    public OrderStatus getStatus() {
-        return status;
-    }
-
-    public List<String> getFailures() {
-        return failures;
-    }
 
     public void initializeOrder() {
         setId(new OrderId(UUID.randomUUID()));

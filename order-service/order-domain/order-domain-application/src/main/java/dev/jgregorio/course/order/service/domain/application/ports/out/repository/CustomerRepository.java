@@ -7,5 +7,5 @@ import java.util.UUID;
 
 public interface CustomerRepository {
 
-    Optional<Customer> findByUUID(UUID uuid);
+    Optional<Customer> findById(UUID id);
 }
