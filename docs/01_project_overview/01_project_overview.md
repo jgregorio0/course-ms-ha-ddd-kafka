@@ -186,6 +186,7 @@ stateDiagram-v2
 
 [01_hexagonal_architecture.md](01_hexagonal_architecture.md)
 [01_domain_driven_design.md](01_domain_driven_design.md)
+[01_kafka.md](01_kafka.md)
 [01_acid.md](01_acid.md)
 [01_saga.md](01_saga.md)
 [01_outbox.md](01_outbox.md)
