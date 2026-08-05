@@ -1,6 +1,5 @@
 package dev.jgregorio.course.kafka.producer.service;
 
-import com.google.common.util.concurrent.ListenableFuture;
 import org.springframework.kafka.support.SendResult;
 
 import java.io.Serializable;
