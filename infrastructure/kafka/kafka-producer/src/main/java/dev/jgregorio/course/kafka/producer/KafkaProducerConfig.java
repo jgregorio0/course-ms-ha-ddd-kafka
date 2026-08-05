@@ -3,6 +3,7 @@ package dev.jgregorio.course.kafka.producer;
 import dev.jgregorio.course.kafka.config.KafkaConfigData;
 import dev.jgregorio.course.kafka.config.KafkaProducerConfigData;
 import lombok.AllArgsConstructor;
+import org.apache.avro.specific.SpecificRecordBase;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,7 +17,7 @@ import java.util.Map;
 
 @Configuration
 @AllArgsConstructor
-public class KafkaProducerConfig<K extends Serializable, V extends Serializable> {
+public class KafkaProducerConfig<K extends Serializable, V extends SpecificRecordBase> {
 
     private final KafkaConfigData kafkaConfigData;
     private final KafkaProducerConfigData kafkaProducerConfigData;
