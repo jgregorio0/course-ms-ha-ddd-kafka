@@ -45,5 +45,6 @@ bin/
 ### IDE ###
 .idea
 
-# module
+# Custom
 target/
+infrastructure/kafka/volumes/
