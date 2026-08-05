@@ -4,6 +4,7 @@ import dev.jgregorio.course.kafka.producer.exception.KafkaProducerException;
 import jakarta.annotation.PreDestroy;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.avro.specific.SpecificRecordBase;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 
@@ -13,7 +14,7 @@ import java.util.function.BiConsumer;
 
 @Slf4j
 @AllArgsConstructor
-public class KafkaProducerImpl<K extends Serializable, V extends Serializable> implements KafkaProducer<K, V> {
+public class KafkaProducerImpl<K extends Serializable, V extends SpecificRecordBase> implements KafkaProducer<K, V> {
 
     private final KafkaTemplate<K, V> kafkaTemplate;
 
