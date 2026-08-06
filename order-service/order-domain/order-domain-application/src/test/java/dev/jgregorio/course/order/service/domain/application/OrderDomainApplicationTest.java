@@ -131,8 +131,7 @@ public class OrderDomainApplicationTest {
                                 .build()))
                 .build();
 
-        Customer customer = new Customer();
-        customer.setId(new CustomerId(CUSTOMER_ID));
+        Customer customer = new Customer(new CustomerId(CUSTOMER_ID));
 
         Restaurant restaurant = new Restaurant(
                 new RestaurantId(createOrderCommand.getRestaurantId()),
