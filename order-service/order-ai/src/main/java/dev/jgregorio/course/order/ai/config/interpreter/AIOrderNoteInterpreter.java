@@ -1,6 +1,7 @@
 package dev.jgregorio.course.order.ai.config.interpreter;
 
 import dev.jgregorio.course.common.domain.valueobject.OrderPreferences;
+import dev.jgregorio.course.order.ai.config.OrderServiceAiInterpreterConfigData;
 import dev.jgregorio.course.order.ai.config.exception.OrderInterpreterException;
 import dev.jgregorio.course.order.service.domain.application.ports.out.ai.order.OrderNoteInterpreter;
 import lombok.AllArgsConstructor;
@@ -10,8 +11,8 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
+import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
@@ -23,25 +24,19 @@ public class AIOrderNoteInterpreter implements OrderNoteInterpreter {
 
     @Qualifier("anthropicChatClient")
     private final ChatClient chatClient;
-
-    @Value("classpath:/templates/order-interpreter-prompt.st")
-    private final Resource prompt;
-
-    @Value("classpath:/templates/order-interpreter-system-prompt.st")
-    private final Resource systemPrompt;
-
-    @Value("order-service.ai.interpreter.max-attempts")
-    private final int maxAttempts;
+    private final OrderServiceAiInterpreterConfigData configData;
+    private final ResourceLoader resourceLoader;
 
 
     @Override
     public OrderPreferences interpret(String orderNotes) {
         OrderInterpreterException lastException = null;
-        PromptTemplate promptTemplate = new PromptTemplate(prompt);
-        for (int attempt = 0; attempt < maxAttempts; attempt++) {
+        PromptTemplate promptTemplate = new PromptTemplate(resourceLoader.getResource(configData.getPromptTemplate()));
+        Resource systemPromptTemplate = resourceLoader.getResource(configData.getSystemPromptTemplate());
+        for (int attempt = 0; attempt < configData.getMaxAttempts(); attempt++) {
             try {
                 String retryWarning = getRetryWarning(attempt);
-                OrderPreferences orderPreferences = callInterpret(orderNotes, retryWarning);
+                OrderPreferences orderPreferences = callInterpret(promptTemplate, systemPromptTemplate, orderNotes, retryWarning);
                 log.info("Returning order preference ofr order notes [{}]", orderNotes);
                 return orderPreferences;
             } catch (Exception e) {
@@ -63,15 +58,14 @@ public class AIOrderNoteInterpreter implements OrderNoteInterpreter {
                 
                 Return ONLY valid structured output matching the required schema.
                 Do NOT include explanations, markdown, reasoning, controversial text, or extra content.
-                """.formatted(attempt, maxAttempts - attempt);
+                """.formatted(attempt, configData.getMaxAttempts() - attempt);
     }
 
     @Nullable
-    private OrderPreferences callInterpret(String orderNotes, String retryWarning) {
-        PromptTemplate promptTemplate = new PromptTemplate(prompt);
+    private OrderPreferences callInterpret(PromptTemplate promptTemplate, Resource systemPromptTemplate, String orderNotes, String retryWarning) {
         Prompt prompt = promptTemplate.create(Map.of("orderNotes", orderNotes, "retryWarning", retryWarning));
         return chatClient.prompt(prompt)
-                .system(systemPrompt)
+                .system(systemPromptTemplate)
                 .call()
                 .entity(OrderPreferences.class);
     }

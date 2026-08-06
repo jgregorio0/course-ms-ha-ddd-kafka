@@ -12,4 +12,5 @@ public class AIProviderConfig {
     ChatClient anthropicChatClient(AnthropicChatModel model) {
         return ChatClient.builder(model).build();
     }
+
 }
