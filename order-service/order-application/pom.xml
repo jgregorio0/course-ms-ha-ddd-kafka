@@ -18,6 +18,10 @@
         </dependency>
         <dependency>
             <groupId>dev.jgregorio.course</groupId>
+            <artifactId>order-ai</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.jgregorio.course</groupId>
             <artifactId>common-application</artifactId>
         </dependency>
         <dependency>
