@@ -7,35 +7,26 @@ import dev.jgregorio.course.common.domain.valueobject.OrderId;
 import dev.jgregorio.course.order.service.domain.core.domain.valueobject.OrderItemId;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Getter;
 
-@Builder
 @AllArgsConstructor
+@Getter
 public class OrderItem extends BaseEntity<OrderItemId> {
 
     private OrderId orderId;
     private final Product product;
     private final int quantity;
     private final Money price;
-    private final Money subtotal;
+    private final Money subTotal;
 
-    public OrderId getOrderId() {
-        return orderId;
-    }
-
-    public Product getProduct() {
-        return product;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public Money getPrice() {
-        return price;
-    }
-
-    public Money getSubtotal() {
-        return subtotal;
+    @Builder
+    public OrderItem(OrderItemId orderItemId, OrderId orderId, Product product, int quantity, Money price, Money subTotal) {
+        super.setId(orderItemId);
+        this.orderId = orderId;
+        this.product = product;
+        this.quantity = quantity;
+        this.price = price;
+        this.subTotal = subTotal;
     }
 
     void initializaOrderItem(OrderId orderId, OrderItemId orderItemId) {
@@ -47,6 +38,8 @@ public class OrderItem extends BaseEntity<OrderItemId> {
     boolean isPriceValid() {
         return price.isGreaterThanZero()
                 && price.equals(product.getPrice())
-                && price.multiply(quantity).equals(subtotal);
+                && price.multiply(quantity).equals(subTotal);
     }
+
+
 }

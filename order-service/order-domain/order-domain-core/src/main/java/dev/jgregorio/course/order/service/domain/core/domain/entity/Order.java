@@ -15,7 +15,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-@Builder
 @AllArgsConstructor
 @Getter
 public class Order extends AggregateRoot<OrderId> {
@@ -29,6 +28,18 @@ public class Order extends AggregateRoot<OrderId> {
     private TrackingId trackingId;
     private OrderStatus status;
     private List<String> failures;
+
+    @Builder
+    public Order(OrderId orderId, CustomerId customerId, RestaurantId restaurantId, StreetAddress deliveryAddress, Money price, List<OrderItem> items, TrackingId trackingId, OrderStatus status, List<String> failures) {
+        this.customerId = customerId;
+        this.restaurantId = restaurantId;
+        this.deliveryAddress = deliveryAddress;
+        this.price = price;
+        this.items = items;
+        this.trackingId = trackingId;
+        this.status = status;
+        this.failures = failures;
+    }
 
     public void initializeOrder() {
         setId(new OrderId(UUID.randomUUID()));
@@ -65,7 +76,7 @@ public class Order extends AggregateRoot<OrderId> {
     private void validateItemsPrice() {
         Money orderItemsTotal = items.stream().map(orderItem -> {
             validateItemPrice(orderItem);
-            return orderItem.getSubtotal();
+            return orderItem.getSubTotal();
         }).reduce(Money.ZERO, Money::add);
         if (!price.equals(orderItemsTotal)) {
             throw new OrderDomainException(
