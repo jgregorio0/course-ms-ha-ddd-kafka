@@ -20,6 +20,18 @@
             <groupId>dev.jgregorio.course</groupId>
             <artifactId>order-domain-application</artifactId>
         </dependency>
+        <dependency>
+        <groupId>dev.jgregorio.course</groupId>
+        <artifactId>kafka-producer</artifactId>
+    </dependency>
+        <dependency>
+            <groupId>dev.jgregorio.course</groupId>
+            <artifactId>kafka-consumer</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.jgregorio.course</groupId>
+            <artifactId>kafka-model</artifactId>
+        </dependency>
     </dependencies>
 
 </project>
