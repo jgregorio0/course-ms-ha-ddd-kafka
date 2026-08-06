@@ -48,3 +48,4 @@ bin/
 # Custom
 target/
 infrastructure/kafka/volumes/
+infrastructure/postgres/volumes/
