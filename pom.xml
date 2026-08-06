@@ -27,6 +27,7 @@
     <properties>
         <maven.compiler.version>3.15.0</maven.compiler.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <spring-ai.version>2.0.0</spring-ai.version>
     </properties>
 
     <dependencyManagement>
@@ -54,6 +55,11 @@
             <dependency>
                 <groupId>dev.jgregorio.course</groupId>
                 <artifactId>order-messaging</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>dev.jgregorio.course</groupId>
+                <artifactId>order-ai</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
@@ -121,7 +127,6 @@
                         </path>
                     </annotationProcessorPaths>
                 </configuration>
-
             </plugin>
         </plugins>
     </build>

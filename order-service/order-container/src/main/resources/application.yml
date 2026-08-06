@@ -37,7 +37,16 @@ spring:
       schema: classpath:init-schema.sql
       # Execution mode for initialization scripts ('always' runs scripts on every application startup)
       mode: always
-
+  ai:
+    anthropic:
+      # Injects the key from your system's ANTHROPIC_API_KEY environment variable
+      api-key: ${ANTHROPIC_API_KEY}
+      # Customize Anthropic-specific chat options
+      chat:
+        options:
+          model: claude-3-5-sonnet-20241022  # Specify the default Claude model
+          temperature: 0.7                   # Controls response randomness (0.0 to 1.0)
+          max-tokens: 500                    # Maximum number of tokens to generate
 # Custom domain configuration for the Order Service microservice
 order-service:
   # Kafka topic name for publishing payment request events
@@ -48,6 +57,9 @@ order-service:
   restaurant-approval-request-topic-name: restaurant-approval-request
   # Kafka topic name for consuming restaurant approval responses
   restaurant-approval-response-topic-name: restaurant-approval-response
+  ai:
+    interpreter:
+      max-attempts: 3 # maximum number of attempts to request AI
 
 # Logging level configuration
 logging:
