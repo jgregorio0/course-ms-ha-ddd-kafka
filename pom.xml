@@ -22,6 +22,7 @@
         <module>infrastructure</module>
         <module>infrastructure/kafka</module>
         <module>infrastructure/postgres</module>
+        <module>customer-service</module>
     </modules>
 
     <properties>
