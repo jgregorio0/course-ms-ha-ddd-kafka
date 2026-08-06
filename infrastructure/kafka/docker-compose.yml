@@ -18,7 +18,7 @@ services:
       KAFKA_CLUSTER_ID: 'MkU3OEVBNTcwNTJENDM2Qk'
       KAFKA_LOG_DIRS: '/var/lib/kafka/logs'
     volumes:
-      - C:/dev/projects/_COURSES/course-ms-ha-ddd-kafka/infrastructure/kafka/volumes/kafka1/logs:/var/lib/kafka/logs
+      - ./volumes/kafka1/logs:/var/lib/kafka/logs
 
   kafka2:
     image: apache/kafka:4.3.1
@@ -39,7 +39,7 @@ services:
       KAFKA_CLUSTER_ID: 'MkU3OEVBNTcwNTJENDM2Qk'
       KAFKA_LOG_DIRS: '/var/lib/kafka/logs'
     volumes:
-      - C:/dev/projects/_COURSES/course-ms-ha-ddd-kafka/infrastructure/kafka/volumes/kafka2/logs:/var/lib/kafka/logs
+      - ./volumes/kafka2/logs:/var/lib/kafka/logs
 
   kafka3:
     image: apache/kafka:4.3.1
@@ -60,7 +60,7 @@ services:
       KAFKA_CLUSTER_ID: 'MkU3OEVBNTcwNTJENDM2Qk'
       KAFKA_LOG_DIRS: '/var/lib/kafka/logs'
     volumes:
-      - C:/dev/projects/_COURSES/course-ms-ha-ddd-kafka/infrastructure/kafka/volumes/kafka3/logs:/var/lib/kafka/logs
+      - ./volumes/kafka3/logs:/var/lib/kafka/logs
   # Helper container that runs once on startup to auto-create topics
   init-kafka:
     image: apache/kafka:4.3.1

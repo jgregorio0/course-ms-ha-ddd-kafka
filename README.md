@@ -16,11 +16,18 @@ Course: [Microservices: Clean Architecture, DDD, SAGA, Outbox & Kafka](https://s
 
 1. Kafka
 
-Set up local volume [docker-compose.yml](infrastructure/kafka/docker-compose.yml) and compose.
+    ```shell
+    cd infrastructure/kafka
+    docker compose up -d
+    ```
 
-```shell
-cd infrastructure/kafka
-docker compose up -d
-```
+   Check Kafka cluster status in http://localhost:9095/.
 
-Check Kafka cluster status in http://localhost:9095/
+2. Postgres
+
+    ```shell
+    cd infrastructure/postgres
+    docker compose up -d
+    ```
+
+   Access pgadmin in http://localhost:5433/ using user `admin@admin.com` and password `admin`.

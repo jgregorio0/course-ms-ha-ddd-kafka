@@ -1,0 +1,39 @@
+services:
+  # Servicio 1: Base de datos PostgreSQL
+  postgres_db:
+    image: postgres:16-alpine # Usamos la versión 16 ligera basada en Alpine Linux
+    container_name: mi_postgres_db # Nombre personalizado para identificar fácilmente el contenedor
+    restart: always # El contenedor se reiniciará automáticamente si llega a fallar
+    environment:
+      POSTGRES_USER: postgres # Nombre del usuario administrador de la base de datos
+      POSTGRES_PASSWORD: postgres # Contraseña para el usuario
+      POSTGRES_DB: postgres # Nombre de la base de datos inicial que se creará
+    ports:
+      - "5432:5432" # Mapeo de puerto [Puerto Local]:[Puerto en el Contenedor]
+    volumes:
+      - ./volumes/postgres_data:/var/lib/postgresql/data # Persistencia de datos
+    networks:
+      - postgres_network
+  # Servicio 2: Cliente Administrador Web pgAdmin 4
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin_postgres
+    user: "0:0"
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com # Email de inicio de sesión para pgAdmin
+      PGADMIN_DEFAULT_PASSWORD: admin        # Contraseña de inicio de sesión para pgAdmin
+    ports:
+      - "5433:80"                            # Acceso web en http://localhost:8080
+    volumes:
+      # Persistencia de preferencias e historial de pgAdmin
+      - ./volumes/pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres_db                          # Espera a que PostgreSQL se inicie primero
+    networks:
+      - postgres_network
+
+# Red interna para permitir comunicación directa entre contenedores
+networks:
+  postgres_network:
+    driver: bridge
