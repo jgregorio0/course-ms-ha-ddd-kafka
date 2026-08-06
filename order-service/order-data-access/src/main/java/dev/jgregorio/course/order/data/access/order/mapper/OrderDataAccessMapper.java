@@ -31,13 +31,12 @@ public class OrderDataAccessMapper {
                 .trackingId(order.getTrackingId().getValue())
                 .address(deliveryAddressToAddressEntity(order.getDeliveryAddress()))
                 .price(order.getPrice().getAmount())
+                .preferences(order.getPreferences())
                 .items(orderItemsToOrderItemEntities(order.getItems()))
-                .failures(order.getFailures().stream().collect(Collectors.joining(FAILURE_MESSAGE_DELIMITER)))
+                .failures(String.join(FAILURE_MESSAGE_DELIMITER, order.getFailures()))
                 .build();
         orderEntity.getAddress().setOrder(orderEntity);
-        orderEntity.getItems().forEach(orderItemEntity -> {
-            orderItemEntity.setOrder(orderEntity);
-        });
+        orderEntity.getItems().forEach(orderItemEntity -> orderItemEntity.setOrder(orderEntity));
         return orderEntity;
     }
 
@@ -50,6 +49,7 @@ public class OrderDataAccessMapper {
                 .price(new Money(orderEntity.getPrice()))
                 .items(orderItemEntitiesToOrderItems(orderEntity.getItems()))
                 .trackingId(new TrackingId(orderEntity.getTrackingId()))
+                .preferences(orderEntity.getPreferences())
                 .status(orderEntity.getStatus())
                 .failures(orderEntity.getFailures().isEmpty() ? new ArrayList<>() :
                         new ArrayList<>(Arrays.asList(orderEntity.getFailures()

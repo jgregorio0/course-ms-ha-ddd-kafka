@@ -1,8 +1,11 @@
 package dev.jgregorio.course.order.data.access.order.entity;
 
+import dev.jgregorio.course.common.domain.valueobject.OrderPreferences;
 import dev.jgregorio.course.common.domain.valueobject.OrderStatus;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -26,6 +29,9 @@ public class OrderEntity {
     private UUID restaurantId;
     private UUID trackingId;
     private BigDecimal price;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    private OrderPreferences preferences;
 
     @Enumerated(EnumType.STRING)
     private OrderStatus status;

@@ -33,7 +33,7 @@ public class Order extends AggregateRoot<OrderId> {
     private OrderPreferences preferences;
 
     @Builder
-    public Order(OrderId orderId, CustomerId customerId, RestaurantId restaurantId, StreetAddress deliveryAddress, Money price, List<OrderItem> items, TrackingId trackingId, OrderStatus status, List<String> failures) {
+    public Order(OrderId orderId, CustomerId customerId, RestaurantId restaurantId, StreetAddress deliveryAddress, Money price, List<OrderItem> items, TrackingId trackingId, OrderStatus status, List<String> failures, OrderPreferences preferences) {
         this.customerId = customerId;
         this.restaurantId = restaurantId;
         this.deliveryAddress = deliveryAddress;
@@ -42,6 +42,7 @@ public class Order extends AggregateRoot<OrderId> {
         this.trackingId = trackingId;
         this.status = status;
         this.failures = failures;
+        this.preferences = preferences;
     }
 
     public void initializeOrder() {
