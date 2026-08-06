@@ -17,6 +17,7 @@ import jakarta.validation.constraints.NotNull;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.UUID;
 
 @Component
 public class OrderDataMapper {
@@ -45,13 +46,13 @@ public class OrderDataMapper {
                         .product(new Product(new ProductId(orderItem.getProductId())))
                         .price(new Money(orderItem.getPrice()))
                         .quantity(orderItem.getQuantity())
-                        .subtotal(new Money(orderItem.getSubTotal()))
+                        .subTotal(new Money(orderItem.getSubTotal()))
                         .build())
                 .toList();
     }
 
     private StreetAddress orderAddressToStreetAddress(@NotNull OrderAddress address) {
-        return new StreetAddress(address.getStreet(), address.getPostalCode(), address.getCity());
+        return new StreetAddress(UUID.randomUUID(), address.getStreet(), address.getPostalCode(), address.getCity());
     }
 
     public CreateOrderResponse orderToCreateOrderResponse(Order order, String message) {
