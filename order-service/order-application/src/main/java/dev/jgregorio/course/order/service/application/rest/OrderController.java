@@ -22,7 +22,7 @@ public class OrderController {
     private final OrderApplicationService service;
 
     @PostMapping
-    public ResponseEntity<CreateOrderResponse> create(@Valid CreateOrderCommand command) {
+    public ResponseEntity<CreateOrderResponse> create(@Valid @RequestBody CreateOrderCommand command) {
         log.info("Creating order for customer [{}] at restaurant [{}]", command.getCustomerId(), command.getRestaurantId());
         CreateOrderResponse created = service.create(command);
         log.info("Order created with tracking id: {}", created.getOrderTrackingId());
