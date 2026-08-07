@@ -59,7 +59,7 @@ order-service:
   # Kafka topic name for consuming restaurant approval responses
   restaurant-approval-response-topic-name: restaurant-approval-response
   ai:
-#    provider: anthropic
+    #    provider: anthropic
     provider: ollama
     interpreter:
       max-attempts: 3 # maximum number of attempts to request AI
@@ -71,6 +71,7 @@ logging:
   level:
     # Sets the logging level to DEBUG for the specified application root package
     dev.jgregorio.course: DEBUG
+    org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor: DEBUG
 
 # General reusable configuration for the Kafka cluster connection
 kafka-config:
