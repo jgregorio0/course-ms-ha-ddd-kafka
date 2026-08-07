@@ -22,7 +22,6 @@ import java.util.Map;
 @AllArgsConstructor
 public class AIOrderNoteInterpreter implements OrderNoteInterpreter {
 
-    @Qualifier("orderNoteInterpreterChatClient")
     private final ChatClient chatClient;
     private final OrderServiceAiInterpreterConfigData configData;
     private final ResourceLoader resourceLoader;

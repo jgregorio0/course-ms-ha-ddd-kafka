@@ -11,13 +11,13 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class AIProviderConfig {
 
-    @Bean("orderNoteInterpreterChatClient")
+    @Bean
     @ConditionalOnProperty(prefix = "order-service.ai", name = "provider", havingValue = "anthropic", matchIfMissing = true)
     ChatClient anthropicChatClient(AnthropicChatModel model, SimpleLoggerAdvisor advisor) {
         return ChatClient.builder(model).defaultAdvisors(advisor).build();
     }
 
-    @Bean("orderNoteInterpreterChatClient")
+    @Bean
     @ConditionalOnProperty(prefix = "order-service.ai", name = "provider", havingValue = "ollama")
     ChatClient ollamaChatClient(OllamaChatModel model, SimpleLoggerAdvisor advisor) {
         return ChatClient.builder(model).defaultAdvisors(advisor).build();
