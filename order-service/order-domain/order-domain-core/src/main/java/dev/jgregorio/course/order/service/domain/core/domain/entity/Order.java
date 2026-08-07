@@ -34,6 +34,7 @@ public class Order extends AggregateRoot<OrderId> {
 
     @Builder
     public Order(OrderId orderId, CustomerId customerId, RestaurantId restaurantId, StreetAddress deliveryAddress, Money price, List<OrderItem> items, TrackingId trackingId, OrderStatus status, List<String> failures, OrderPreferences preferences) {
+        super.setId(orderId);
         this.customerId = customerId;
         this.restaurantId = restaurantId;
         this.deliveryAddress = deliveryAddress;

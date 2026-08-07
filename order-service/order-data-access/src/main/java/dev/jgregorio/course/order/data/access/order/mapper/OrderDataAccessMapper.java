@@ -15,6 +15,7 @@ import org.springframework.stereotype.Component;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import static dev.jgregorio.course.order.service.domain.core.domain.entity.Order.FAILURE_MESSAGE_DELIMITER;
@@ -33,11 +34,19 @@ public class OrderDataAccessMapper {
                 .price(order.getPrice().getAmount())
                 .preferences(order.getPreferences())
                 .items(orderItemsToOrderItemEntities(order.getItems()))
-                .failures(String.join(FAILURE_MESSAGE_DELIMITER, order.getFailures()))
+                .failures(failuresListToFailuresString(order))
+                .status(order.getStatus())
                 .build();
         orderEntity.getAddress().setOrder(orderEntity);
         orderEntity.getItems().forEach(orderItemEntity -> orderItemEntity.setOrder(orderEntity));
         return orderEntity;
+    }
+
+    private static String failuresListToFailuresString(Order order) {
+        return Optional.ofNullable(order.getFailures())
+                .filter(list -> !list.isEmpty())
+                .map(list -> String.join(FAILURE_MESSAGE_DELIMITER, list))
+                .orElse(null);
     }
 
     public Order orderEntityToOrder(OrderEntity orderEntity) {
@@ -51,10 +60,16 @@ public class OrderDataAccessMapper {
                 .trackingId(new TrackingId(orderEntity.getTrackingId()))
                 .preferences(orderEntity.getPreferences())
                 .status(orderEntity.getStatus())
-                .failures(orderEntity.getFailures().isEmpty() ? new ArrayList<>() :
-                        new ArrayList<>(Arrays.asList(orderEntity.getFailures()
-                                .split(FAILURE_MESSAGE_DELIMITER))))
+                .failures(failuresStringToFailuresList(orderEntity))
                 .build();
+    }
+
+    private static ArrayList<String> failuresStringToFailuresList(OrderEntity orderEntity) {
+        return Optional.ofNullable(orderEntity.getFailures())
+                .filter(list -> !list.isEmpty())
+                .map(list -> new ArrayList<>(Arrays.asList(list
+                        .split(FAILURE_MESSAGE_DELIMITER))))
+                .orElse(new ArrayList<>());
     }
 
     private List<OrderItem> orderItemEntitiesToOrderItems(List<OrderItemEntity> items) {
