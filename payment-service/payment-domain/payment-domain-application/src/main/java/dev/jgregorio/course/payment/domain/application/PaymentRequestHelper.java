@@ -60,7 +60,7 @@ public class PaymentRequestHelper {
     }
 
     private List<CreditHistory> getCreditHistories(CustomerId customerId) {
-        Optional<List<CreditHistory>> histories = creditHistoryRepository.findByCustomerId(customerId.getValue());
+        Optional<List<CreditHistory>> histories = creditHistoryRepository.findByCustomerId(customerId);
         if (histories.isEmpty()) {
             String message = String.format("Credit history not found for customer [%s}", customerId);
             log.error(message);
@@ -70,7 +70,7 @@ public class PaymentRequestHelper {
     }
 
     private CreditEntry getCreditEntry(CustomerId customerId) {
-        Optional<CreditEntry> creditEntry = creditEntryRepository.findByCustomerId(customerId.getValue());
+        Optional<CreditEntry> creditEntry = creditEntryRepository.findByCustomerId(customerId);
         if (creditEntry.isEmpty()) {
             String message = String.format("Credit entry not found for customer [%s}", customerId);
             log.error(message);
