@@ -1,6 +1,5 @@
-package dev.jgregorio.course.order.messaging.publisher.kafka;
+package dev.jgregorio.course.kafka.producer;
 
-import dev.jgregorio.course.kafka.order.avro.model.PaymentRequestAvroModel;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.producer.RecordMetadata;
 import org.springframework.kafka.support.SendResult;
@@ -8,7 +7,7 @@ import org.springframework.kafka.support.SendResult;
 import java.util.function.BiConsumer;
 
 @Slf4j
-public class OrderKafkaMessageHelper {
+public class KafkaMessageHelper {
 
     public static <T> BiConsumer<SendResult<String, T>, Throwable> getCallback(String topic, T model, String id, String modelName) {
         return (result, ex) -> {

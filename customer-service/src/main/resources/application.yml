@@ -39,3 +39,69 @@ spring:
       data: classpath:init-data.sql
       # Execution mode for initialization scripts ('always' runs scripts on every application startup)
       mode: always
+
+
+# General reusable configuration for the Kafka cluster connection
+kafka-config:
+  # Initial list of Kafka brokers used to bootstrap the cluster connection
+  bootstrap-servers: localhost:9092,localhost:9093,localhost:9094
+  # Configuration key required by Avro to map the Schema Registry URL
+  schema-registry-url-key: schema.registry.url
+  # URL where the Confluent Schema Registry is hosted for Avro schema validation
+  schema-registry-url: http://localhost:8081
+  # Default number of partitions for created or managed Kafka topics
+  num-of-partitions: 3
+  # Replication factor to guarantee high availability across brokers
+  replication-factor: 3
+
+# Custom configuration for Kafka producers (Publishers)
+kafka-producer-config:
+  # Serializer class for message keys sent to Kafka
+  key-serializer-class: org.apache.kafka.common.serialization.StringSerializer
+  # Serializer class for message payloads, converting Java objects to JSON
+  value-serializer-class: org.springframework.kafka.support.serializer.JsonSerializer
+  # Delivery guarantee level: 'all' requires acknowledgement from leader and all replicas
+  acks: all
+  # Maximum batch size in bytes before sending records to the broker
+  batch-size: 16384
+  # Custom multiplier factor to dynamically scale batch size
+  batch-size-boost-factor: 100
+  # Maximum delay in milliseconds to wait for additional records before sending a batch
+  linger-ms: 5
+  # Client timeout in milliseconds waiting for a response from the Kafka broker
+  request-timeout-ms: 30000
+  # Number of retries for transient message delivery failures
+  retry-count: 5
+
+# Custom configuration for Kafka consumers (Listeners)
+kafka-consumer-config:
+  # Deserializer class for incoming Kafka message keys
+  key-deserializer-class: org.apache.kafka.common.serialization.StringDeserializer
+  # Deserializer class for converting JSON message payloads back into Java objects
+  value-deserializer-class: org.springframework.kafka.support.serializer.JsonDeserializer
+  # Unique consumer group identifier for offset management and partition assignment
+  payment-consumer-group-id: payment-topic-consumer
+  # Defines offset reset behavior when no initial offset exists ('earliest' reads from the beginning)
+  auto-offset-reset: earliest
+  # Configuration key indicating whether to use SpecificRecord for Avro deserialization
+  specific-avro-reader-key: specific.avro.reader
+  # Enables reading generated Avro classes instead of GenericRecord objects
+  specific-avro-reader: "true"
+  # Enables batch message processing (receives List<ConsumerRecord> instead of single records)
+  batch-listener: true
+  # Determines whether the Kafka listener container starts automatically on application launch
+  auto-startup: true
+  # Number of concurrent consumer threads processing partitions in parallel
+  concurrency-level: 3
+  # Session timeout in milliseconds to detect consumer crashes within the group
+  session-timeout-ms: 10000
+  # Maximum interval between poll calls before the consumer is considered dead
+  max-poll-interval-ms: 300000
+  # Maximum number of records retrieved in a single poll call
+  max-poll-records: 500
+  # Default maximum bytes fetched per partition during a poll request
+  max-partition-fetch-bytes-default: 1048576
+  # Custom boost multiplier to increase partition fetch size dynamically
+  max-partition-fetch-bytes-boost-factor: 1
+  # Maximum time in milliseconds the consumer waits for data during the poll phase
+  poll-timeout-ms: 150
