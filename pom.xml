@@ -23,6 +23,7 @@
         <module>infrastructure/kafka</module>
         <module>infrastructure/postgres</module>
         <module>customer-service</module>
+        <module>payment-service</module>
     </modules>
 
     <properties>
@@ -91,6 +92,11 @@
             <dependency>
                 <groupId>dev.jgregorio.course</groupId>
                 <artifactId>kafka-config</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>dev.jgregorio.course</groupId>
+                <artifactId>payment-domain-core</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>

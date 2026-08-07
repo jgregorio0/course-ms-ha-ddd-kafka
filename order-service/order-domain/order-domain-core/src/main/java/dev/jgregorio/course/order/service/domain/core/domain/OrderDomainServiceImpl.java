@@ -9,14 +9,13 @@ import dev.jgregorio.course.order.service.domain.core.domain.event.OrderPaidEven
 import dev.jgregorio.course.order.service.domain.core.domain.exception.OrderDomainException;
 import lombok.extern.slf4j.Slf4j;
 
-import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.List;
 
+import static dev.jgregorio.course.common.domain.DomainConstants.UTC_ZONE;
+
 @Slf4j
 public class OrderDomainServiceImpl implements OrderDomainService {
-
-    public static final ZoneId UTC_ZONE = ZoneId.of("UTC");
 
     @Override
     public OrderCreatedEvent initiate(Order order, Restaurant restaurant) {
