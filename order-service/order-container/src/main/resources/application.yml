@@ -113,6 +113,7 @@ kafka-consumer-config:
   value-deserializer-class: org.springframework.kafka.support.serializer.JsonDeserializer
   # Unique consumer group identifier for offset management and partition assignment
   payment-consumer-group-id: payment-topic-consumer
+  restaurant-approval-consumer-group-id: restaurant-approval-topic-consumer
   # Defines offset reset behavior when no initial offset exists ('earliest' reads from the beginning)
   auto-offset-reset: earliest
   # Configuration key indicating whether to use SpecificRecord for Avro deserialization
