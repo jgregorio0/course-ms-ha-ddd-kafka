@@ -40,6 +40,14 @@ spring:
         model: claude-3-5-sonnet-latest
         temperature: 0.7                   # Controls response randomness (0.0 to 1.0)
         max-tokens: 500                    # Maximum number of tokens to generate
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: gemma4
+        temperature: 0.2
+        top-p: 0.95
+        top-k: 64
+
 # Custom domain configuration for the Order Service microservice
 order-service:
   # Kafka topic name for publishing payment request events
@@ -51,6 +59,8 @@ order-service:
   # Kafka topic name for consuming restaurant approval responses
   restaurant-approval-response-topic-name: restaurant-approval-response
   ai:
+#    provider: anthropic
+    provider: ollama
     interpreter:
       max-attempts: 3 # maximum number of attempts to request AI
       prompt-template: classpath:/templates/order-interpreter-prompt.st
