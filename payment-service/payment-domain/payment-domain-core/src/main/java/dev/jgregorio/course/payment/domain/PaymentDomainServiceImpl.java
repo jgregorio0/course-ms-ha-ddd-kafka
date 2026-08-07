@@ -1,5 +1,6 @@
 package dev.jgregorio.course.payment.domain;
 
+import dev.jgregorio.course.common.domain.event.DomainEventPublisher;
 import dev.jgregorio.course.common.domain.valueobject.Money;
 import dev.jgregorio.course.common.domain.valueobject.PaymentStatus;
 import dev.jgregorio.course.payment.domain.entity.CreditEntry;
@@ -23,7 +24,14 @@ import static dev.jgregorio.course.common.domain.DomainConstants.UTC_ZONE;
 public class PaymentDomainServiceImpl implements PaymentDomainService {
 
     @Override
-    public PaymentEvent initilalize(Payment payment, CreditEntry creditEntry, List<CreditHistory> creditHistories, List<String> failures) {
+    public PaymentEvent initialize(
+            Payment payment,
+            CreditEntry creditEntry,
+            List<CreditHistory> creditHistories,
+            List<String> failures,
+            DomainEventPublisher completedPublisher,
+            DomainEventPublisher failedPublisher
+    ) {
         payment.validatePayment(failures);
         payment.initiatePayment();
         validateCreditEntry(payment, creditEntry, failures);
@@ -34,11 +42,11 @@ public class PaymentDomainServiceImpl implements PaymentDomainService {
         if (failures.isEmpty()) {
             log.info("Payment initiated for order [{}]", payment.getOrderId());
             payment.updateStatus(PaymentStatus.COMPLETED);
-            return new PaymentCompletedEvent(payment, ZonedDateTime.now(UTC_ZONE), failures);
+            return new PaymentCompletedEvent(payment, ZonedDateTime.now(UTC_ZONE), failures, completedPublisher);
         } else {
             log.warn("Payment initiation failed for order [{}]", payment.getOrderId());
             payment.updateStatus(PaymentStatus.FAILED);
-            return new PaymentFailedEvent(payment, ZonedDateTime.now(UTC_ZONE), failures);
+            return new PaymentFailedEvent(payment, ZonedDateTime.now(UTC_ZONE), failures, failedPublisher);
         }
     }
 
@@ -86,18 +94,25 @@ public class PaymentDomainServiceImpl implements PaymentDomainService {
     }
 
     @Override
-    public PaymentEvent cancel(Payment payment, CreditEntry creditEntry, List<CreditHistory> creditHistories, List<String> failures) {
+    public PaymentEvent cancel(Payment payment,
+                               CreditEntry creditEntry,
+                               List<CreditHistory>
+                                       creditHistories,
+                               List<String> failures,
+                               DomainEventPublisher cancelledPublisher,
+                               DomainEventPublisher failedPublisher
+    ) {
         payment.validatePayment(failures);
         addCreditEntry(payment, creditEntry);
         updateCreditHistory(payment, creditHistories, TransactionType.CREDIT);
         if (failures.isEmpty()) {
             log.info("Payment cancelled for order [{}]", payment.getOrderId());
             payment.updateStatus(PaymentStatus.CANCELLED);
-            return new PaymentCancelledEvent(payment, ZonedDateTime.now(UTC_ZONE));
+            return new PaymentCancelledEvent(payment, ZonedDateTime.now(UTC_ZONE), cancelledPublisher);
         } else {
             log.info("Payment cancellation failed for order [{}]", payment.getOrderId());
             payment.updateStatus(PaymentStatus.FAILED);
-            return new PaymentFailedEvent(payment, ZonedDateTime.now(UTC_ZONE), failures);
+            return new PaymentFailedEvent(payment, ZonedDateTime.now(UTC_ZONE), failures, failedPublisher);
         }
     }
 
