@@ -4,6 +4,7 @@ import dev.jgregorio.course.common.domain.valueobject.OrderPreferences;
 import dev.jgregorio.course.order.service.domain.application.dto.create.CreateOrderCommand;
 import dev.jgregorio.course.order.service.domain.application.mapper.OrderDataMapper;
 import dev.jgregorio.course.order.service.domain.application.ports.out.ai.order.OrderNoteInterpreter;
+import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.payment.OrderCreatedPaymentRequestMessagePublisher;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.CustomerRepository;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.OrderRepository;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.RestaurantRepository;
@@ -33,6 +34,7 @@ public class OrderCreateHelper {
     private final RestaurantRepository restaurantRepository;
     private final OrderDataMapper orderDataMapper;
     private final OrderNoteInterpreter orderNoteInterpreter;
+    private final OrderCreatedPaymentRequestMessagePublisher createdPublisher;
 
     @Transactional
     public OrderCreatedEvent persistOrder(CreateOrderCommand command) {
@@ -40,7 +42,7 @@ public class OrderCreateHelper {
         Restaurant restaurant = checkRestaurant(command);
         Order order = orderDataMapper.createOrderCommandToOrder(command);
         updateOrderPreferences(order, command.getOrderNotes());
-        OrderCreatedEvent orderCreatedEvent = orderDomainService.initiate(order, restaurant);
+        OrderCreatedEvent orderCreatedEvent = orderDomainService.initiate(order, restaurant, createdPublisher);
         Order savedOrder = saveOrder(order);
         log.info("Order with id [{}] created", savedOrder.getId().getValue());
         return orderCreatedEvent;

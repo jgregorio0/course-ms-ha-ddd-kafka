@@ -1,5 +1,6 @@
 package dev.jgregorio.course.order.service.domain.core.domain;
 
+import dev.jgregorio.course.common.domain.event.DomainEventPublisher;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.Order;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.Product;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.Restaurant;
@@ -18,27 +19,24 @@ import static dev.jgregorio.course.common.domain.DomainConstants.UTC_ZONE;
 public class OrderDomainServiceImpl implements OrderDomainService {
 
     @Override
-    public OrderCreatedEvent initiate(Order order, Restaurant restaurant) {
+    public OrderCreatedEvent initiate(Order order, Restaurant restaurant, DomainEventPublisher<OrderCreatedEvent> publisher) {
         validateRestaurant(restaurant);
         setOrderProductInformation(order, restaurant);
         order.validateOrder();
         order.initializeOrder();
         log.info("Order [{}] has been initialized", order.getId().getValue());
-        return new OrderCreatedEvent(order, ZonedDateTime.now(UTC_ZONE));
-
-
+        return new OrderCreatedEvent(order, ZonedDateTime.now(UTC_ZONE), publisher);
     }
 
     private void setOrderProductInformation(Order order, Restaurant restaurant) {
         // TODO optimize
-        order.getItems().forEach(item -> {
-            restaurant.getProducts().forEach(restaurantProduct -> {
-                Product itemProduct = item.getProduct();
-                if (itemProduct.equals(restaurantProduct)) {
-                    itemProduct.updateNameAndPrice(restaurantProduct);
-                }
-            });
-        });
+        order.getItems().forEach(
+                item -> restaurant.getProducts().forEach(restaurantProduct -> {
+            Product itemProduct = item.getProduct();
+            if (itemProduct.equals(restaurantProduct)) {
+                itemProduct.updateNameAndPrice(restaurantProduct);
+            }
+        }));
     }
 
     private void validateRestaurant(Restaurant restaurant) {
@@ -49,10 +47,10 @@ public class OrderDomainServiceImpl implements OrderDomainService {
     }
 
     @Override
-    public OrderPaidEvent pay(Order order) {
+    public OrderPaidEvent pay(Order order, DomainEventPublisher<OrderPaidEvent> publisher) {
         order.pay();
         log.info("Order [{}] has been paid", order.getId().getValue());
-        return new OrderPaidEvent(order, ZonedDateTime.now(UTC_ZONE));
+        return new OrderPaidEvent(order, ZonedDateTime.now(UTC_ZONE), publisher);
     }
 
     @Override
@@ -62,10 +60,10 @@ public class OrderDomainServiceImpl implements OrderDomainService {
     }
 
     @Override
-    public OrderCancelledEvent cancelPayment(Order order, List<String> failures) {
+    public OrderCancelledEvent cancelPayment(Order order, List<String> failures, DomainEventPublisher<OrderCancelledEvent> publisher) {
         order.initCancel(failures);
         log.info("Order [{}] is cancelling", order.getId().getValue());
-        return new OrderCancelledEvent(order, ZonedDateTime.now(UTC_ZONE));
+        return new OrderCancelledEvent(order, ZonedDateTime.now(UTC_ZONE), publisher);
     }
 
     @Override
