@@ -8,11 +8,11 @@
 
 [01_project_overview_communication_diagram.md](01_project_overview_communication_diagram.md)
 
-# Class Diagram
+## Class Diagram
 
-[01_project_overview.md](01_project_overview.md)
+[01_project_overview_class_diagram.md](01_project_overview_class_diagram.md)
 
-# Architecture
+## Architecture
 
 1. [01_hexagonal_architecture.md](01_hexagonal_architecture.md)
 2. [01_domain_driven_design.md](01_domain_driven_design.md)
