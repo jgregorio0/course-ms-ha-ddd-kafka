@@ -22,11 +22,11 @@ multiple databases in a microservices architecture without using traditional dis
 | **Complexity**                | High for complex workflows             | Low to moderate for complex workflows  |
 | **State Management**          | Distributed across all services        | Managed by Orchestrator                |
 | **Debugging & Observability** | Difficult (distributed logging needed) | Easy (single state machine log)        |
-| **Best For**                  | 2?4 simple steps                       | 4+ steps, complex branching/retries    |
+| **Best For**                  | 2-4 simple steps                       | 4+ steps, complex branching/retries    |
 
 Use Choreography if:
 
-- Your workflow has 2 to 3 straightforward steps (e.g., User Sign-up ? Send Welcome Email ? Audit Log).
+- Your workflow has 2 to 3 straightforward steps (e.g., User Sign-up, Send Welcome Email, Audit Log).
 - You prioritize max autonomy and minimal infrastructure overhead.
 
 Use Orchestration if:
@@ -35,4 +35,3 @@ Use Orchestration if:
   Booking Systems).
 - You already use a workflow framework like Temporal, AWS Step Functions, or MassTransit.
 - You need centralized auditing and status tracking for support teams.
-
