@@ -13,6 +13,7 @@ import dev.jgregorio.course.saga.SagaStep;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -23,33 +24,25 @@ import java.util.UUID;
 public class OrderPaymentSaga implements SagaStep<PaymentResponse, OrderPaidEvent, EmptyEvent> {
 
     private final OrderDomainService service;
-    private final OrderRepository repository;
+    private final OrderSagaHelper sagaHelper;
     private final OrderPaidRestaurantRequestMessagePublisher publisher;
 
     @Override
+    @Transactional
     public OrderPaidEvent process(PaymentResponse data) {
         log.info("Completing payment for order [{}]", data.getOrderId());
-        Order order = findOrder(data.getOrderId());
+        Order order = sagaHelper.findOrder(data.getOrderId());
         OrderPaidEvent event = service.pay(order, publisher);
-        repository.save(order);
+        sagaHelper.saveOrder(order);
         log.info("Order [{}] is paid", order.getId().getValue().toString());
         return event;
     }
 
-    private Order findOrder(String orderId) {
-        Optional<Order> found = repository.findById(new OrderId(UUID.fromString(orderId)));
-        if (found.isEmpty()) {
-            String message = String.format("Order [%s] not found", orderId);
-            log.error(message);
-            throw new OrderNotFoundException(message);
-        }
-        return found.get();
-    }
-
     @Override
+    @Transactional
     public EmptyEvent rollback(PaymentResponse data) {
         log.info("Cancelling payment for order [{}]", data.getOrderId());
-        Order order = findOrder(data.getOrderId());
+        Order order = sagaHelper.findOrder(data.getOrderId());
         service.cancel(order, data.getFailures());
         return EmptyEvent.INSTANCE;
     }
