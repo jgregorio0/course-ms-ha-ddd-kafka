@@ -1,7 +1,7 @@
 package dev.jgregorio.course.order.data.access.restaurant.adapter;
 
+import dev.jgregorio.course.data.access.restaurant.repository.RestaurantJpaRepository;
 import dev.jgregorio.course.order.data.access.restaurant.mapper.RestaurantDataAccessMapper;
-import dev.jgregorio.course.order.data.access.restaurant.repository.RestaurantJpaRepository;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.RestaurantRepository;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.Restaurant;
 import lombok.AllArgsConstructor;

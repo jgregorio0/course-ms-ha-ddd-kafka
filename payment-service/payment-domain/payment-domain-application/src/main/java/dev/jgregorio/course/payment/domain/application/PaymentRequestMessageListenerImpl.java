@@ -5,8 +5,6 @@ import dev.jgregorio.course.payment.domain.application.ports.in.message.listener
 import dev.jgregorio.course.payment.domain.application.ports.out.message.publisher.PaymentCancelledMessagePublisher;
 import dev.jgregorio.course.payment.domain.application.ports.out.message.publisher.PaymentCompletedMessagePublisher;
 import dev.jgregorio.course.payment.domain.application.ports.out.message.publisher.PaymentFailedMessagePublisher;
-import dev.jgregorio.course.payment.domain.event.PaymentCancelledEvent;
-import dev.jgregorio.course.payment.domain.event.PaymentCompletedEvent;
 import dev.jgregorio.course.payment.domain.event.PaymentEvent;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

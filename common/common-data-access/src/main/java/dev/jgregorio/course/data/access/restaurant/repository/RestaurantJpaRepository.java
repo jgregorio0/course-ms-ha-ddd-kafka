@@ -1,7 +1,7 @@
-package dev.jgregorio.course.order.data.access.restaurant.repository;
+package dev.jgregorio.course.data.access.restaurant.repository;
 
-import dev.jgregorio.course.order.data.access.restaurant.entity.RestaurantEntity;
-import dev.jgregorio.course.order.data.access.restaurant.entity.RestaurantEntityId;
+import dev.jgregorio.course.data.access.restaurant.entity.RestaurantEntity;
+import dev.jgregorio.course.data.access.restaurant.entity.RestaurantEntityId;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

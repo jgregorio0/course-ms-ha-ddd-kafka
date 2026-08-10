@@ -1,4 +1,4 @@
-package dev.jgregorio.course.order.data.access.restaurant.entity;
+package dev.jgregorio.course.data.access.restaurant.entity;
 
 import lombok.*;
 

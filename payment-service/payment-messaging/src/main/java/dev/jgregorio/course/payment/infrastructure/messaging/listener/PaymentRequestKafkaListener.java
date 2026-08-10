@@ -37,10 +37,10 @@ public class PaymentRequestKafkaListener implements KafkaConsumer<PaymentRequest
                 offsets);
         messages.forEach(message -> {
             if (PaymentOrderStatus.PENDING.equals(message.getPaymentOrderStatus())) {
-                log.info("Processing payme for order [{}]", message.getOrderId());
+                log.info("Processing payment for order [{}]", message.getOrderId());
                 listener.completePayment(mapper.paymentRequestAvroModelToPaymentRequest(message));
             } else if (PaymentOrderStatus.CANCELLED.equals(message.getPaymentOrderStatus())) {
-                log.info("Canceling payme for order [{}]", message.getOrderId());
+                log.info("Canceling payment for order [{}]", message.getOrderId());
                 listener.cancelPayment(mapper.paymentRequestAvroModelToPaymentRequest(message));
             }
         });

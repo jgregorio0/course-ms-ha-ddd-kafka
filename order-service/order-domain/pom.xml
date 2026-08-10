@@ -16,7 +16,4 @@
         <module>order-domain-application</module>
     </modules>
 
-    <properties>
-    </properties>
-
 </project>

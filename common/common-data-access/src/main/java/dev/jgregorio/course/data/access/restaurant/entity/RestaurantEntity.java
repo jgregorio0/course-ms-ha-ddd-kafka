@@ -1,4 +1,4 @@
-package dev.jgregorio.course.order.data.access.restaurant.entity;
+package dev.jgregorio.course.data.access.restaurant.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -31,5 +31,6 @@ public class RestaurantEntity {
     private Boolean restaurantActive;
     private String productName;
     private BigDecimal productPrice;
+    private Boolean productAvailable;
 
 }
