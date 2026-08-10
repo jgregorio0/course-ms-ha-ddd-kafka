@@ -1,0 +1,115 @@
+# Embedded HTTP server configuration (Tomcat by default)
+server:
+  # Port on which the application listens for HTTP requests
+  port: 8182
+
+spring:
+  application:
+    # Unique application name within the Spring ecosystem (used for logging, tracing, and Service Discovery)
+    name: payment-service
+  jpa:
+    # Disable Open Session in View (OSIV). Releases database connections as soon as the transaction completes.
+    open-in-view: false
+    # Logs executed SQL statements to the console
+    show-sql: true
+  datasource:
+    # binaryTransfer=true forces data to be transfered in binary. Improves performance avoiding data conversion.
+    # reWriteBatchedInserts=true forces multiple individual inserts to be converted to a single batch insert.
+    # stringtype=unspecified allows Postgres to infer the data type from a Java String. Improves compatibility with UUID, JSONB, or ENUM columns.
+    url: jdbc:postgresql://localhost:5432/postgres?currentSchema=payment&binaryTransfer=true&reWriteBatchedInserts=true&stringtype=unspecified
+    # Database username for PostgreSQL connection
+    username: postgres
+    # Database password for the specified user
+    password: postgres
+    # Fully qualified class name of the PostgreSQL JDBC driver
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      # Specifies the target database platform for initial SQL script execution
+      platform: postgres
+      # Location of the SQL script used to create or initialize the database
+      schema-locations:
+        - classpath:init-schema.sql
+      data-locations:
+        - classpath:init-data.sql
+      # Execution mode for initialization scripts ('always' runs scripts on every application startup)
+      mode: always
+
+# Custom domain configuration
+payment-service:
+  # Kafka topic name for publishing payment request events
+  payment-request-topic-name: payment-request
+  # Kafka topic name for consuming payment response events
+  payment-response-topic-name: payment-response
+
+# Logging level configuration
+logging:
+  level:
+    # Sets the logging level to DEBUG for the specified application root package
+    dev.jgregorio.course: DEBUG
+
+# General reusable configuration for the Kafka cluster connection
+kafka-config:
+  # Initial list of Kafka brokers used to bootstrap the cluster connection
+  bootstrap-servers: localhost:9092,localhost:9093,localhost:9094
+  # Configuration key required by Avro to map the Schema Registry URL
+  schema-registry-url-key: schema.registry.url
+  # URL where the Confluent Schema Registry is hosted for Avro schema validation
+  schema-registry-url: http://localhost:8081
+  # Default number of partitions for created or managed Kafka topics
+  num-of-partitions: 3
+  # Replication factor to guarantee high availability across brokers
+  replication-factor: 3
+
+# Custom configuration for Kafka producers (Publishers)
+kafka-producer-config:
+  # Serializer class for message keys sent to Kafka
+  key-serializer-class: org.apache.kafka.common.serialization.StringSerializer
+  # Serializer class for message payloads, converting Java objects to JSON
+  value-serializer-class: org.springframework.kafka.support.serializer.JsonSerializer
+  # Delivery guarantee level: 'all' requires acknowledgement from leader and all replicas
+  acks: all
+  # Maximum batch size in bytes before sending records to the broker
+  batch-size: 16384
+  # Custom multiplier factor to dynamically scale batch size
+  batch-size-boost-factor: 100
+  # Maximum delay in milliseconds to wait for additional records before sending a batch
+  linger-ms: 5
+  # Client timeout in milliseconds waiting for a response from the Kafka broker
+  request-timeout-ms: 30000
+  # Number of retries for transient message delivery failures
+  retry-count: 5
+
+# Custom configuration for Kafka consumers (Listeners)
+kafka-consumer-config:
+  # Deserializer class for incoming Kafka message keys
+  key-deserializer-class: org.apache.kafka.common.serialization.StringDeserializer
+  # Deserializer class for converting JSON message payloads back into Java objects
+  value-deserializer-class: org.springframework.kafka.support.serializer.JsonDeserializer
+  # Unique consumer group identifier for offset management and partition assignment
+  consumer-group-id: payment-service-group
+  payment-consumer-group-id: payment-topic-consumer
+  # Defines offset reset behavior when no initial offset exists ('earliest' reads from the beginning)
+  auto-offset-reset: earliest
+  # Configuration key indicating whether to use SpecificRecord for Avro deserialization
+  specific-avro-reader-key: specific.avro.reader
+  # Enables reading generated Avro classes instead of GenericRecord objects
+  specific-avro-reader: "true"
+  # Enables batch message processing (receives List<ConsumerRecord> instead of single records)
+  batch-listener: true
+  # Determines whether the Kafka listener container starts automatically on application launch
+  auto-startup: true
+  # Number of concurrent consumer threads processing partitions in parallel
+  concurrency-level: 3
+  # Session timeout in milliseconds to detect consumer crashes within the group
+  session-timeout-ms: 10000
+  # Maximum interval between poll calls before the consumer is considered dead
+  max-poll-interval-ms: 300000
+  # Maximum number of records retrieved in a single poll call
+  max-poll-records: 500
+  # Default maximum bytes fetched per partition during a poll request
+  max-partition-fetch-bytes-default: 1048576
+  # Custom boost multiplier to increase partition fetch size dynamically
+  max-partition-fetch-bytes-boost-factor: 1
+  # Maximum time in milliseconds the consumer waits for data during the poll phase
+  poll-timeout-ms: 150

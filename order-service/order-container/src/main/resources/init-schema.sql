@@ -16,6 +16,7 @@ CREATE TABLE "order".orders
     restaurant_id uuid NOT NULL,
     tracking_id uuid NOT NULL,
     price numeric(10,2) NOT NULL,
+    preferences JSONB,
     status order_status NOT NULL,
     failures character varying COLLATE pg_catalog."default",
     CONSTRAINT orders_pkey PRIMARY KEY (id)

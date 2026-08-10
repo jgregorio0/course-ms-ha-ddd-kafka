@@ -3,7 +3,7 @@ services:
   postgres_db:
     image: postgres:16-alpine # Usamos la versión 16 ligera basada en Alpine Linux
     container_name: mi_postgres_db # Nombre personalizado para identificar fácilmente el contenedor
-    restart: always # El contenedor se reiniciará automáticamente si llega a fallar
+    restart: no # El contenedor NO se reiniciará automáticamente si llega a fallar
     environment:
       POSTGRES_USER: postgres # Nombre del usuario administrador de la base de datos
       POSTGRES_PASSWORD: postgres # Contraseña para el usuario

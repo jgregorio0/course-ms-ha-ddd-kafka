@@ -7,6 +7,7 @@ import dev.jgregorio.course.order.service.domain.application.dto.create.OrderAdd
 import dev.jgregorio.course.order.service.domain.application.dto.create.OrderItem;
 import dev.jgregorio.course.order.service.domain.application.mapper.OrderDataMapper;
 import dev.jgregorio.course.order.service.domain.application.ports.in.service.OrderApplicationService;
+import dev.jgregorio.course.order.service.domain.application.ports.out.ai.order.OrderNoteInterpreter;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.CustomerRepository;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.OrderRepository;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.RestaurantRepository;
@@ -53,9 +54,14 @@ public class OrderDomainApplicationTest {
     private final UUID PRODUCT_ID = UUID.fromString("d215b5f8-0249-4dc5-89a3-51fd148cfb48");
     private final UUID ORDER_ID = UUID.fromString("15a497c1-0f4b-4eff-b9f4-c402c8c07afb");
     private final BigDecimal PRICE = new BigDecimal("200.00");
+    @Autowired
+    private OrderNoteInterpreter orderNoteInterpreter;
 
     @BeforeAll
     public void init() {
+
+        String orderNotes = "No onions, with pickles, extra spicy but not too spicy. Leave at the door please.";
+
         createOrderCommand = CreateOrderCommand.builder()
                 .customerId(CUSTOMER_ID)
                 .restaurantId(RESTAURANT_ID)
@@ -134,13 +140,23 @@ public class OrderDomainApplicationTest {
                         new Product(new ProductId(PRODUCT_ID), "product-2", new Money(new BigDecimal("50.00")))),
                 true);
 
+        OrderPreferences orderPreferences = OrderPreferences.builder()
+                .addIngredients(List.of("pickle"))
+                .removeIngredients(List.of("onion"))
+                .spiceLevel(SpiceLevel.MEDIUM)
+                .deliveryInstructions("Leave at the door")
+                .build();
+
         Order order = orderDataMapper.createOrderCommandToOrder(createOrderCommand);
         order.setId(new OrderId(ORDER_ID));
+        order.updatePreferences(orderPreferences);
 
         when(customerRepository.findById(CUSTOMER_ID)).thenReturn(Optional.of(customer));
         when(restaurantRepository.findByRestaurant(orderDataMapper.createOrderCommandToRestaurant(createOrderCommand)))
                 .thenReturn(Optional.of(restaurant));
         when(orderRepository.save(any(Order.class))).thenReturn(order);
+
+        when(orderNoteInterpreter.interpret(orderNotes)).thenReturn(orderPreferences);
     }
 
     @Test

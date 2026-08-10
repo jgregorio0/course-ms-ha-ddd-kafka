@@ -1,0 +1,69 @@
+package dev.jgregorio.course.restaurant.infrastructure.message.mapper;
+
+
+import dev.jgregorio.course.common.domain.valueobject.ProductId;
+import dev.jgregorio.course.common.domain.valueobject.RestaurantOrderStatus;
+import dev.jgregorio.course.kafka.order.avro.model.OrderApprovalStatus;
+import dev.jgregorio.course.kafka.order.avro.model.RestaurantApprovalRequestAvroModel;
+import dev.jgregorio.course.kafka.order.avro.model.RestaurantApprovalResponseAvroModel;
+import dev.jgregorio.course.restaurant.domain.application.dto.RestaurantApprovalRequest;
+import dev.jgregorio.course.restaurant.domain.core.entity.Product;
+import dev.jgregorio.course.restaurant.domain.core.event.OrderApprovedEvent;
+import dev.jgregorio.course.restaurant.domain.core.event.OrderRejectedEvent;
+import org.springframework.stereotype.Component;
+
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+@Component
+public class RestaurantMessagingDataMapper {
+    public RestaurantApprovalResponseAvroModel
+    orderApprovedEventToRestaurantApprovalResponseAvroModel(OrderApprovedEvent event) {
+        return RestaurantApprovalResponseAvroModel.newBuilder()
+                .setId(UUID.randomUUID())
+                .setSagaId(null)
+                .setOrderId(event.getOrderApproval().getId().getValue())
+                .setRestaurantId(event.getRestaurantId().getValue())
+                .setCreatedAt(event.getCreatedAt().toInstant())
+                .setOrderApprovalStatus(OrderApprovalStatus
+                        .valueOf(event.getOrderApproval().getStatus().name()))
+                .setFailureMessages(event.getFailures())
+                .build();
+    }
+
+    public RestaurantApprovalResponseAvroModel
+    orderRejectedEventToRestaurantApprovalResponseAvroModel(OrderRejectedEvent event) {
+        return RestaurantApprovalResponseAvroModel.newBuilder()
+                .setId(UUID.randomUUID())
+                .setSagaId(null)
+                .setOrderId(event.getOrderApproval().getId().getValue())
+                .setRestaurantId(event.getRestaurantId().getValue())
+                .setCreatedAt(event.getCreatedAt().toInstant())
+                .setOrderApprovalStatus(OrderApprovalStatus.valueOf(event.
+                        getOrderApproval().getStatus().name()))
+                .setFailureMessages(event.getFailures())
+                .build();
+    }
+
+    public RestaurantApprovalRequest
+    restaurantApprovalRequestAvroModelToRestaurantApproval(RestaurantApprovalRequestAvroModel
+                                                                   model) {
+        return RestaurantApprovalRequest.builder()
+                .id(model.getId().toString())
+                .sagaId(model.getSagaId().toString())
+                .restaurantId(model.getRestaurantId().toString())
+                .orderId(model.getOrderId().toString())
+                .status(RestaurantOrderStatus.valueOf(model
+                        .getRestaurantOrderStatus().name()))
+                .products(model.getProducts()
+                        .stream().map(avroModel ->
+                                Product.builder()
+                                        .id(new ProductId(UUID.fromString(avroModel.getId())))
+                                        .quantity(avroModel.getQuantity())
+                                        .build())
+                        .collect(Collectors.toList()))
+                .price(model.getPrice())
+                .createdAt(model.getCreatedAt())
+                .build();
+    }
+}

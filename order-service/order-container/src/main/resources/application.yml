@@ -12,12 +12,6 @@ spring:
     open-in-view: false
     # Logs executed SQL statements to the console
     show-sql: true
-    # Specifies the Hibernate dialect to adapt generated SQL to PostgreSQL-specific syntax
-    database-platform: org.hibernate.dialect.PostgreSQL9Dialect
-    properties:
-      hibernate:
-        # Reaffirms the database dialect at the Hibernate internal configuration level
-        dialect: org.hibernate.dialect.PostgreSQL9Dialect
   datasource:
     # binaryTransfer=true forces data to be transfered in binary. Improves performance avoiding data conversion.
     # reWriteBatchedInserts=true forces multiple individual inserts to be converted to a single batch insert.
@@ -26,7 +20,7 @@ spring:
     # Database username for PostgreSQL connection
     username: postgres
     # Database password for the specified user
-    password: admin
+    password: postgres
     # Fully qualified class name of the PostgreSQL JDBC driver
     driver-class-name: org.postgresql.Driver
   sql:
@@ -43,10 +37,17 @@ spring:
       api-key: ${ANTHROPIC_API_KEY}
       # Customize Anthropic-specific chat options
       chat:
-        options:
-          model: claude-3-5-sonnet-20241022  # Specify the default Claude model
-          temperature: 0.7                   # Controls response randomness (0.0 to 1.0)
-          max-tokens: 500                    # Maximum number of tokens to generate
+        model: claude-3-5-sonnet-latest
+        temperature: 0.7                   # Controls response randomness (0.0 to 1.0)
+        max-tokens: 500                    # Maximum number of tokens to generate
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: gemma4
+        temperature: 0.2
+        top-p: 0.95
+        top-k: 64
+
 # Custom domain configuration for the Order Service microservice
 order-service:
   # Kafka topic name for publishing payment request events
@@ -58,14 +59,19 @@ order-service:
   # Kafka topic name for consuming restaurant approval responses
   restaurant-approval-response-topic-name: restaurant-approval-response
   ai:
+    #    provider: anthropic
+    provider: ollama
     interpreter:
       max-attempts: 3 # maximum number of attempts to request AI
+      prompt-template: classpath:/templates/order-interpreter-prompt.st
+      system-prompt-template: classpath:/templates/order-interpreter-system-prompt.st
 
 # Logging level configuration
 logging:
   level:
     # Sets the logging level to DEBUG for the specified application root package
     dev.jgregorio.course: DEBUG
+    org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor: DEBUG
 
 # General reusable configuration for the Kafka cluster connection
 kafka-config:
@@ -106,7 +112,9 @@ kafka-consumer-config:
   # Deserializer class for converting JSON message payloads back into Java objects
   value-deserializer-class: org.springframework.kafka.support.serializer.JsonDeserializer
   # Unique consumer group identifier for offset management and partition assignment
-  consumer-group-id: payment-service-group
+  consumer-group-id: order-service-group
+  payment-consumer-group-id: payment-topic-consumer
+  restaurant-approval-consumer-group-id: restaurant-approval-topic-consumer
   # Defines offset reset behavior when no initial offset exists ('earliest' reads from the beginning)
   auto-offset-reset: earliest
   # Configuration key indicating whether to use SpecificRecord for Avro deserialization

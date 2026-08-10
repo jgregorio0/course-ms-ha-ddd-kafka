@@ -25,7 +25,8 @@ public class PaymentResponseKafkaListener implements KafkaConsumer<PaymentRespon
     private final OrderMessagingDataMapper mapper;
 
     @Override
-    @KafkaListener(id = "${kafka-consumer-config.payment-consumer-group-id}", topics = "${order-service.payment-response-topic-name}")
+    @KafkaListener(id = "${kafka-consumer-config.payment-consumer-group-id}",
+            topics = "${order-service.payment-response-topic-name}")
     public void receive(@Payload List<PaymentResponseAvroModel> messages,
                         @Header List<String> keys,
                         @Header List<Integer> partitions,

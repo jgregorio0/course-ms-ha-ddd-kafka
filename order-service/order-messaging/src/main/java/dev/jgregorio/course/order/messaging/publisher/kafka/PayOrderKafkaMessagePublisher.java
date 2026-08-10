@@ -10,7 +10,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-import static dev.jgregorio.course.order.messaging.publisher.kafka.OrderKafkaMessageHelper.getCallback;
+import static dev.jgregorio.course.kafka.producer.KafkaMessageHelper.getCallback;
 
 @Slf4j
 @Component

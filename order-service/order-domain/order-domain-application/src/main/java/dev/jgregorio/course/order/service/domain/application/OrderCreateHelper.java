@@ -1,7 +1,10 @@
 package dev.jgregorio.course.order.service.domain.application;
 
+import dev.jgregorio.course.common.domain.valueobject.OrderPreferences;
 import dev.jgregorio.course.order.service.domain.application.dto.create.CreateOrderCommand;
 import dev.jgregorio.course.order.service.domain.application.mapper.OrderDataMapper;
+import dev.jgregorio.course.order.service.domain.application.ports.out.ai.order.OrderNoteInterpreter;
+import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.payment.OrderCreatedPaymentRequestMessagePublisher;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.CustomerRepository;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.OrderRepository;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.RestaurantRepository;
@@ -30,16 +33,31 @@ public class OrderCreateHelper {
     private final CustomerRepository customerRepository;
     private final RestaurantRepository restaurantRepository;
     private final OrderDataMapper orderDataMapper;
+    private final OrderNoteInterpreter orderNoteInterpreter;
+    private final OrderCreatedPaymentRequestMessagePublisher createdPublisher;
 
     @Transactional
     public OrderCreatedEvent persistOrder(CreateOrderCommand command) {
         checkCustomer(command.getCustomerId());
         Restaurant restaurant = checkRestaurant(command);
         Order order = orderDataMapper.createOrderCommandToOrder(command);
-        OrderCreatedEvent orderCreatedEvent = orderDomainService.initiate(order, restaurant);
+        updateOrderPreferences(order, command.getOrderNotes());
+        OrderCreatedEvent orderCreatedEvent = orderDomainService.initiate(order, restaurant, createdPublisher);
         Order savedOrder = saveOrder(order);
         log.info("Order with id [{}] created", savedOrder.getId().getValue());
         return orderCreatedEvent;
+    }
+
+    private void updateOrderPreferences(Order order, String orderNotes) {
+        try {
+            OrderPreferences preferences = orderNotes == null || orderNotes.isBlank()
+                    ? OrderPreferences.builder().build()
+                    : orderNoteInterpreter.interpret(orderNotes);
+            order.updatePreferences(preferences);
+        } catch (Exception e) {
+            log.warn("Order notes interpretation failed for notes: {}", orderNotes);
+            order.updatePreferences(OrderPreferences.builder().build());
+        }
     }
 
 

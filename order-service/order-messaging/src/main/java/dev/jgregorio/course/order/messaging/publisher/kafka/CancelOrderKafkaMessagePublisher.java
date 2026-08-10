@@ -5,18 +5,13 @@ import dev.jgregorio.course.kafka.producer.service.KafkaProducer;
 import dev.jgregorio.course.order.messaging.mapper.OrderMessagingDataMapper;
 import dev.jgregorio.course.order.service.domain.application.config.OrderServiceConfigData;
 import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.payment.OrderCancelledPaymentRequestMessagePublisher;
-import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.payment.OrderCreatedPaymentRequestMessagePublisher;
 import dev.jgregorio.course.order.service.domain.core.domain.event.OrderCancelledEvent;
-import dev.jgregorio.course.order.service.domain.core.domain.event.OrderCreatedEvent;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.kafka.clients.producer.RecordMetadata;
-import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
 
-import java.util.function.BiConsumer;
+import static dev.jgregorio.course.kafka.producer.KafkaMessageHelper.getCallback;
 
-import static dev.jgregorio.course.order.messaging.publisher.kafka.OrderKafkaMessageHelper.getCallback;
 
 @Slf4j
 @Component

@@ -1,6 +1,7 @@
 package dev.jgregorio.course.order.service.application.exception;
 
 import dev.jgregorio.course.common.application.exception.GlobalExceptionHandler;
+import dev.jgregorio.course.order.ai.config.exception.OrderInterpreterException;
 import dev.jgregorio.course.order.service.domain.core.domain.exception.OrderDomainException;
 import dev.jgregorio.course.order.service.domain.core.domain.exception.OrderNotFoundException;
 import lombok.extern.slf4j.Slf4j;
@@ -29,6 +30,14 @@ public class OrderGlobalExceptionHandler extends GlobalExceptionHandler {
     public ProblemDetail handleException(OrderNotFoundException exception) {
         log.error(exception.getMessage(), exception);
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
+    }
+
+    @ResponseBody
+    @ExceptionHandler(value = {OrderInterpreterException.class})
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public ProblemDetail handleException(OrderInterpreterException exception) {
+        log.error(exception.getMessage(), exception);
+        return ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage());
     }
 
 }

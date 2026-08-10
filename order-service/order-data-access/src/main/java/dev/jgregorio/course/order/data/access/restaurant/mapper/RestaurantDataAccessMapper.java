@@ -1,12 +1,10 @@
 package dev.jgregorio.course.order.data.access.restaurant.mapper;
 
-import dev.jgregorio.course.common.domain.valueobject.CustomerId;
 import dev.jgregorio.course.common.domain.valueobject.Money;
 import dev.jgregorio.course.common.domain.valueobject.ProductId;
 import dev.jgregorio.course.common.domain.valueobject.RestaurantId;
-import dev.jgregorio.course.order.data.access.restaurant.entity.RestaurantEntity;
-import dev.jgregorio.course.order.data.access.restaurant.exception.RestaurantDataAccessException;
-import dev.jgregorio.course.order.service.domain.core.domain.entity.Customer;
+import dev.jgregorio.course.data.access.restaurant.entity.RestaurantEntity;
+import dev.jgregorio.course.data.access.restaurant.exception.RestaurantDataAccessException;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.Product;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.Restaurant;
 import org.springframework.stereotype.Component;

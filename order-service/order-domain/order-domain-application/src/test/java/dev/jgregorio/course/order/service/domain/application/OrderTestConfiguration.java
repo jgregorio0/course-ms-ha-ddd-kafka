@@ -1,5 +1,6 @@
 package dev.jgregorio.course.order.service.domain.application;
 
+import dev.jgregorio.course.order.service.domain.application.ports.out.ai.order.OrderNoteInterpreter;
 import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.payment.OrderCancelledPaymentRequestMessagePublisher;
 import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.payment.OrderCreatedPaymentRequestMessagePublisher;
 import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.restaurant.approval.OrderPaidRestaurantRequestMessagePublisher;
@@ -48,5 +49,11 @@ public class OrderTestConfiguration {
     public OrderDomainService orderDomainService() {
         return new OrderDomainServiceImpl();
     }
+
+    @Bean
+    public OrderNoteInterpreter orderNoteInterpreter() {
+        return Mockito.mock(OrderNoteInterpreter.class);
+    }
+
 
 }
