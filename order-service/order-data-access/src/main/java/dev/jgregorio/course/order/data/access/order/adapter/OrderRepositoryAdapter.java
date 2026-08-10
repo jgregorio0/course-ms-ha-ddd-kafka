@@ -1,5 +1,6 @@
 package dev.jgregorio.course.order.data.access.order.adapter;
 
+import dev.jgregorio.course.common.domain.valueobject.OrderId;
 import dev.jgregorio.course.order.data.access.order.mapper.OrderDataAccessMapper;
 import dev.jgregorio.course.order.data.access.order.repository.OrderJpaRepository;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.OrderRepository;
@@ -28,5 +29,10 @@ public class OrderRepositoryAdapter implements OrderRepository {
     public Optional<Order> findByTrackingId(TrackingId id) {
         return repository.findByTrackingId(id.getValue())
                 .map(mapper::orderEntityToOrder);
+    }
+
+    @Override
+    public Optional<Order> findById(OrderId id) {
+        return repository.findById(id.getValue()).map(mapper::orderEntityToOrder);
     }
 }
