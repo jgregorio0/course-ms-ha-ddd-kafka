@@ -54,12 +54,14 @@ public class PaymentDomainServiceImpl implements PaymentDomainService {
         Money totalCreditHistory = getTotalHistoryAmount(creditHistories, TransactionType.CREDIT);
         Money totalDebitHistory = getTotalHistoryAmount(creditHistories, TransactionType.DEBIT);
         if (totalDebitHistory.isGreaterThan(totalCreditHistory)) {
-            String message = String.format("Customer [%s] does not have enough credit according to credit history", creditEntry.getCustomerId());
+            String message = String.format("Customer [%s] does not have enough credit according to credit history",
+                    creditEntry.getCustomerId().getValue().toString());
             log.error(message);
             failures.add(message);
         }
         if (creditEntry.getTotalCreditAmount().equals(totalCreditHistory.substruct(totalDebitHistory))) {
-            String message = String.format("Credit history total is not equal to current credit for customer [%s]", creditEntry.getCustomerId());
+            String message = String.format("Credit history total is not equal to current credit for customer [%s]",
+                    creditEntry.getCustomerId().getValue().toString());
             log.error(message);
             failures.add(message);
         }

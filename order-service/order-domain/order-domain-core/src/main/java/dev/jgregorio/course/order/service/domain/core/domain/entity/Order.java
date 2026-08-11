@@ -137,11 +137,21 @@ public class Order extends AggregateRoot<OrderId> {
         this.failures.addAll(failures);
     }
 
-    public void cancel() {
+    public void cancel(List<String> failures) {
         if (!(status == OrderStatus.CANCELLING || status == OrderStatus.PENDING)) {
             throw new OrderDomainException("Order status must be cancelling or pending for cancel");
         }
         status = OrderStatus.CANCELLED;
+        updateFailureMessages(failures);
+    }
+
+    private void updateFailureMessages(List<String> failures) {
+        if (this.failures != null && failures != null) {
+            this.failures.addAll(failures.stream().filter(message -> !message.isEmpty()).toList());
+        }
+        if (this.failures == null) {
+            this.failures = failures;
+        }
     }
 
     public void updatePreferences(OrderPreferences preferences) {

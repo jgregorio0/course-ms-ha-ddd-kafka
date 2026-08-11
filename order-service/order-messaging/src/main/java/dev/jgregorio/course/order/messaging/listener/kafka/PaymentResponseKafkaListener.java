@@ -42,7 +42,8 @@ public class PaymentResponseKafkaListener implements KafkaConsumer<PaymentRespon
             if (PaymentStatus.COMPLETED == response.getPaymentStatus()) {
                 log.info("Processing successful payment for order id [{}]", response.getOrderId());
                 listener.completed(mapper.paymentResponseAvroModelToPaymentResponse(response));
-            } else if (PaymentStatus.CANCELLED == response.getPaymentStatus()) {
+            } else if (PaymentStatus.CANCELLED == response.getPaymentStatus()
+                    || PaymentStatus.FAILED == response.getPaymentStatus()) {
                 log.info("Processing unsuccessful payment for order id [{}] and messages [{}]",
                         response.getOrderId(),
                         String.join(FAILURE_MESSAGE_DELIMITER, response.getFailureMessages()));

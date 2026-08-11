@@ -38,6 +38,7 @@ public class OrderPaymentSaga implements SagaStep<PaymentResponse, OrderPaidEven
         log.info("Cancelling payment for order [{}]", data.getOrderId());
         Order order = sagaHelper.findOrder(data.getOrderId());
         service.cancel(order, data.getFailures());
+        sagaHelper.saveOrder(order);
         return EmptyEvent.INSTANCE;
     }
 }
