@@ -12,6 +12,7 @@ public class KafkaConsumerConfigData {
     private String valueDeserializerClass;
     private String consumerGroupId;
     private String autoOffsetReset;
+    private String specificAvroReader;
     private Boolean batchListener;
     private Boolean autoStartup;
     private Integer concurrencyLevel;

@@ -2,6 +2,7 @@ package dev.jgregorio.course.kafka.consumer;
 
 import dev.jgregorio.course.kafka.config.KafkaConfigData;
 import dev.jgregorio.course.kafka.config.KafkaConsumerConfigData;
+import io.confluent.kafka.serializers.KafkaAvroDeserializerConfig;
 import lombok.AllArgsConstructor;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.springframework.context.annotation.Bean;
@@ -33,6 +34,8 @@ public class KafkaConsumerConfig<K extends Serializable, V extends Serializable>
         props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, kafkaConsumerConfigData.getAutoOffsetReset());
         props.put(ConsumerConfig.MAX_POLL_INTERVAL_MS_CONFIG, kafkaConsumerConfigData.getMaxPollIntervalMs());
         props.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, kafkaConsumerConfigData.getMaxPollRecords());
+        props.put(KafkaAvroDeserializerConfig.SCHEMA_REGISTRY_URL_CONFIG, kafkaConfigData.getSchemaRegistryUrl());
+        props.put(KafkaAvroDeserializerConfig.SPECIFIC_AVRO_READER_CONFIG, kafkaConsumerConfigData.getSpecificAvroReader());
 //        TODO fix deprecated props.put(JsonDeserializer.TRUSTED_PACKAGES, "*");
         return props;
     }
