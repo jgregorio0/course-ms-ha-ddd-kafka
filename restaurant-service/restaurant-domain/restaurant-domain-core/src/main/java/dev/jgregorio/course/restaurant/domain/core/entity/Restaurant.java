@@ -43,8 +43,8 @@ public class Restaurant extends AggregateRoot<RestaurantId> {
         }
     }
 
-    public OrderApproval initOrderApproval(OrderApprovalStatus status) {
-        return OrderApproval.builder()
+    public void initOrderApproval(OrderApprovalStatus status) {
+        orderApproval = OrderApproval.builder()
                 .orderId(orderDetail.getId())
                 .restaurantId(getId())
                 .id(new OrderApprovalId(UUID.randomUUID()))

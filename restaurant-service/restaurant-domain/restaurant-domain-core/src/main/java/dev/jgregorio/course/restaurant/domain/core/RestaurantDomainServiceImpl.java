@@ -23,18 +23,18 @@ public class RestaurantDomainServiceImpl implements RestaurantDomainService {
         restaurant.validateOrder(failures);
         if (!failures.isEmpty()) {
             log.info("Order is rejected for order [{}]", restaurant.getOrderDetail().getId().getValue());
-            OrderApproval orderApproval = restaurant.initOrderApproval(OrderApprovalStatus.REJECTED);
+            restaurant.initOrderApproval(OrderApprovalStatus.REJECTED);
             return new OrderRejectedEvent(
-                    orderApproval,
+                    restaurant.getOrderApproval(),
                     restaurant.getId(),
                     failures,
                     ZonedDateTime.now(UTC_ZONE),
                     rejectedPublisher);
         }
         log.info("Order is approved for order [{}]", restaurant.getOrderDetail().getId().getValue());
-        OrderApproval orderApproval = restaurant.initOrderApproval(OrderApprovalStatus.APPROVED);
+        restaurant.initOrderApproval(OrderApprovalStatus.APPROVED);
         return new OrderApprovedEvent(
-                orderApproval,
+                restaurant.getOrderApproval(),
                 restaurant.getId(),
                 failures,
                 ZonedDateTime.now(UTC_ZONE),

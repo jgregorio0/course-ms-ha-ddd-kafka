@@ -54,7 +54,7 @@ public class RestaurantDataAccessMapper {
         return OrderApprovalEntity.builder()
                 .id(orderApproval.getId().getValue())
                 .restaurantId(orderApproval.getId().getValue())
-                .orderId(orderApproval.getId().getValue())
+                .orderId(orderApproval.getOrderId().getValue())
                 .status(orderApproval.getStatus())
                 .build();
     }

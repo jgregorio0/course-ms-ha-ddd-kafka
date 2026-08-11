@@ -50,7 +50,6 @@ public class OrderMessagingDataMapper {
                 .setSagaId(UUID.randomUUID())
                 .setOrderId(order.getId().getValue())
                 .setRestaurantId(order.getRestaurantId().getValue())
-                .setOrderId(order.getId().getValue())
                 .setRestaurantOrderStatus(RestaurantOrderStatus
                         .valueOf(order.getStatus().name()))
                 .setProducts(order.getItems().stream().map(orderItem ->
