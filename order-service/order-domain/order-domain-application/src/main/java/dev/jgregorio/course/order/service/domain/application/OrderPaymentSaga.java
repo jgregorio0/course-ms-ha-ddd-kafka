@@ -1,22 +1,16 @@
 package dev.jgregorio.course.order.service.domain.application;
 
 import dev.jgregorio.course.common.domain.event.EmptyEvent;
-import dev.jgregorio.course.common.domain.valueobject.OrderId;
 import dev.jgregorio.course.order.service.domain.application.dto.message.PaymentResponse;
 import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.restaurant.approval.OrderPaidRestaurantRequestMessagePublisher;
-import dev.jgregorio.course.order.service.domain.application.ports.out.repository.OrderRepository;
 import dev.jgregorio.course.order.service.domain.core.domain.OrderDomainService;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.Order;
 import dev.jgregorio.course.order.service.domain.core.domain.event.OrderPaidEvent;
-import dev.jgregorio.course.order.service.domain.core.domain.exception.OrderNotFoundException;
 import dev.jgregorio.course.saga.SagaStep;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
-import java.util.UUID;
 
 @Slf4j
 @Component
