@@ -84,8 +84,8 @@ kafka-producer-config:
 kafka-consumer-config:
   # Deserializer class for incoming Kafka message keys
   key-deserializer-class: org.apache.kafka.common.serialization.StringDeserializer
-  # Deserializer class for converting JSON message payloads back into Java objects
-  value-deserializer-class: org.springframework.kafka.support.serializer.JsonDeserializer
+  # Deserializer class for converting bytes array message payloads back into Java objects
+  value-deserializer-class: io.confluent.kafka.serializers.KafkaAvroDeserializer
   # Unique consumer group identifier for offset management and partition assignment
   consumer-group-id: payment-service-group
   payment-consumer-group-id: payment-topic-consumer
