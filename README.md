@@ -12,6 +12,11 @@ Course: [Microservices: Clean Architecture, DDD, SAGA, Outbox & Kafka](https://s
 
 [00_index.md](docs/00_index.md)
 
+# Required
+
+* Java 25
+* Docker
+
 # Startup
 
 1. Kafka
@@ -31,3 +36,31 @@ Course: [Microservices: Clean Architecture, DDD, SAGA, Outbox & Kafka](https://s
     ```
 
    Access pgadmin in http://localhost:5433/ using user `admin@admin.com` and password `admin`.
+
+3. Services
+
+    * Order service
+      ```shell
+      cd order-service/order-container
+      mvn spring-boot:run
+      ```
+    * Payment service
+      ```shell
+      cd payment-service/payment-container
+      mvn spring-boot:run
+      ```
+      ```
+    * Restaurant service
+      ```shell
+      cd restaurant-service/restaurant-container
+      mvn spring-boot:run
+      ```
+    * Customer service
+      ```shell
+      cd customer-service
+      mvn spring-boot:run
+      ```
+
+# Send order flow
+
+[post_order.md](order-service/order-application/src/test/resources/order/creation/post_order.md)
