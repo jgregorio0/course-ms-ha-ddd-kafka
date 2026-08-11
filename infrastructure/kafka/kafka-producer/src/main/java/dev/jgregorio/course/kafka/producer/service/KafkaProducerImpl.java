@@ -27,7 +27,7 @@ public class KafkaProducerImpl<K extends Serializable, V extends SpecificRecordB
             CompletableFuture<SendResult<K, V>> send = kafkaTemplate.send(topic, key, value);
             send.whenComplete(callback);
         } catch (Exception e) {
-            log.error("Error on Kafka producer sending message with topic [{}] key [{}], value [{}] and exception [{}]", topic, key, value, e.getMessage());
+            log.error("Error on Kafka producer sending message with topic [{}] key [{}], value [{}]", topic, key, value, e);
             throw new KafkaProducerException(String.format("Error on Kafka producer sending message with topic [{}] key [{}], value [{}]", topic, key, value));
         }
     }
