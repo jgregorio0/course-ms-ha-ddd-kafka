@@ -8,6 +8,7 @@ import dev.jgregorio.course.payment.infrastructure.messaging.mapper.PaymentMessa
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Component;
@@ -27,9 +28,9 @@ public class PaymentRequestKafkaListener implements KafkaConsumer<PaymentRequest
             topics = "${payment-service.payment-request-topic-name}")
     public void receive(
             @Payload List<PaymentRequestAvroModel> messages,
-            @Header List<String> keys,
-            @Header List<Integer> partitions,
-            @Header List<Long> offsets) {
+            @Header(KafkaHeaders.RECEIVED_KEY) List<String> keys,
+            @Header(KafkaHeaders.RECEIVED_PARTITION) List<Integer> partitions,
+            @Header(KafkaHeaders.OFFSET) List<Long> offsets) {
         log.info("{} number of payment requests received for keys [{}], partitions [{}], offsets [{}]",
                 messages.size(),
                 keys,
