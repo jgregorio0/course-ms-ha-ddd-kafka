@@ -21,7 +21,7 @@ public class RestaurantMessagingDataMapper {
     orderApprovedEventToRestaurantApprovalResponseAvroModel(OrderApprovedEvent event) {
         return RestaurantApprovalResponseAvroModel.newBuilder()
                 .setId(UUID.randomUUID())
-                .setSagaId(null)
+                .setSagaId(UUID.randomUUID())
                 .setOrderId(event.getOrderApproval().getId().getValue())
                 .setRestaurantId(event.getRestaurantId().getValue())
                 .setCreatedAt(event.getCreatedAt().toInstant())
@@ -35,7 +35,7 @@ public class RestaurantMessagingDataMapper {
     orderRejectedEventToRestaurantApprovalResponseAvroModel(OrderRejectedEvent event) {
         return RestaurantApprovalResponseAvroModel.newBuilder()
                 .setId(UUID.randomUUID())
-                .setSagaId(null)
+                .setSagaId(UUID.randomUUID())
                 .setOrderId(event.getOrderApproval().getId().getValue())
                 .setRestaurantId(event.getRestaurantId().getValue())
                 .setCreatedAt(event.getCreatedAt().toInstant())
