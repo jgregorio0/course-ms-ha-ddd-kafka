@@ -21,7 +21,7 @@ public class OrderCreateCommandHandler {
 
     public CreateOrderResponse create(CreateOrderCommand command) {
         OrderCreatedEvent event = orderCreateHelper.persistOrder(command);
-        log.info("Order with id [{}] created", event.getOrder().getId().getValue());
+        log.info("Order with id [{}] persisted", event.getOrder().getId().getValue());
         orderCreatedPaymentRequestMessagePublisher.publish(event);
         return orderDataMapper.orderToCreateOrderResponse(event.getOrder(), "Order created successfully");
     }
