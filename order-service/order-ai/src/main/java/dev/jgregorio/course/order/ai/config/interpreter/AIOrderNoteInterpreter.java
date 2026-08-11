@@ -23,13 +23,9 @@ import java.util.Map;
 @AllArgsConstructor
 public class AIOrderNoteInterpreter implements OrderNoteInterpreter {
 
-    @Qualifier("anthropicChatClient")
     private final ChatClient chatClient;
     private final OrderServiceAiInterpreterConfigData configData;
     private final ResourceLoader resourceLoader;
-
-    @Value("classpath:/templates/order-interpreter-prompt.st")
-    private final Resource prompt;
 
     @Override
     public OrderPreferences interpret(String orderNotes) {
