@@ -2,6 +2,7 @@ package dev.jgregorio.course.kafka.producer;
 
 import dev.jgregorio.course.kafka.config.KafkaConfigData;
 import dev.jgregorio.course.kafka.config.KafkaProducerConfigData;
+import io.confluent.kafka.serializers.KafkaAvroSerializerConfig;
 import lombok.AllArgsConstructor;
 import org.apache.avro.specific.SpecificRecordBase;
 import org.apache.kafka.clients.producer.ProducerConfig;
@@ -26,6 +27,7 @@ public class KafkaProducerConfig<K extends Serializable, V extends SpecificRecor
     public Map<String, Object> producerConfig() {
         Map<String, Object> props = new HashMap<>();
         props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, kafkaConfigData.getBootstrapServers());
+        props.put(KafkaAvroSerializerConfig.SCHEMA_REGISTRY_URL_CONFIG, kafkaConfigData.getSchemaRegistryUrl());
         props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, kafkaProducerConfigData.getKeySerializerClass());
         props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, kafkaProducerConfigData.getValueSerializerClass());
         props.put(ProducerConfig.BATCH_SIZE_CONFIG, kafkaProducerConfigData.getBatchSize() * kafkaProducerConfigData.getBatchSizeBoostFactor());

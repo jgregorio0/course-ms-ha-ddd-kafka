@@ -65,8 +65,8 @@ kafka-config:
 kafka-producer-config:
   # Serializer class for message keys sent to Kafka
   key-serializer-class: org.apache.kafka.common.serialization.StringSerializer
-  # Serializer class for message payloads, converting Java objects to JSON
-  value-serializer-class: org.springframework.kafka.support.serializer.JsonSerializer
+  # Serializer class for message payloads, converting Java objects to bytes array
+  value-serializer-class: io.confluent.kafka.serializers.KafkaAvroSerializer
   # Delivery guarantee level: 'all' requires acknowledgement from leader and all replicas
   acks: all
   # Maximum batch size in bytes before sending records to the broker
