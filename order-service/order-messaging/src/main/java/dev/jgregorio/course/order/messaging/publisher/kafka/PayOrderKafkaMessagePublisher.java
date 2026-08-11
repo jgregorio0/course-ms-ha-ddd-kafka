@@ -31,7 +31,7 @@ public class PayOrderKafkaMessagePublisher implements OrderPaidRestaurantRequest
                     configData.getRestaurantApprovalRequestTopicName(),
                     orderId,
                     model,
-                    getCallback(configData.getRestaurantApprovalResponseTopicName(), model, orderId, model.getClass().getName())
+                    getCallback(configData.getRestaurantApprovalRequestTopicName(), model, orderId, model.getClass().getName())
             );
             log.info("Sent OrderPaidEvent for order [{}]", orderId);
         } catch (Exception e) {

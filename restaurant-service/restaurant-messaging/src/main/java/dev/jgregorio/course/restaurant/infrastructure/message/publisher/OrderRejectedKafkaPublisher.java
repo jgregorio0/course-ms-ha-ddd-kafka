@@ -28,11 +28,11 @@ public class OrderRejectedKafkaPublisher implements OrderRejectedPublisher {
         try {
             RestaurantApprovalResponseAvroModel model = mapper.orderRejectedEventToRestaurantApprovalResponseAvroModel(event);
             producer.send(
-                    configData.getRetaurantApprovalResponseTopicName(),
+                    configData.getRestaurantApprovalRequestTopicName(),
                     orderId,
                     model,
                     getCallback(
-                            configData.getRetaurantApprovalResponseTopicName(),
+                            configData.getRestaurantApprovalRequestTopicName(),
                             model,
                             orderId,
                             model.getClass().getName())

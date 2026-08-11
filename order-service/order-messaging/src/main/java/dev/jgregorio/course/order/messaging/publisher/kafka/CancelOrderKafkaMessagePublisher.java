@@ -34,7 +34,7 @@ public class CancelOrderKafkaMessagePublisher implements OrderCancelledPaymentRe
                     configData.getPaymentRequestTopicName(),
                     orderId,
                     model,
-                    getCallback(configData.getPaymentResponseTopicName(), model, orderId, model.getClass().getName())
+                    getCallback(configData.getPaymentRequestTopicName(), model, orderId, model.getClass().getName())
             );
             log.info("PaymentRequestAvroModel sent to Kafka for order id [{}]", orderId);
         } catch (Exception e) {

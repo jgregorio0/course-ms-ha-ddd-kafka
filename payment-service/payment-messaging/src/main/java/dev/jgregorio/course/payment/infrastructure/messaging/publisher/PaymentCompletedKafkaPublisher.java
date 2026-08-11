@@ -28,7 +28,7 @@ public class PaymentCompletedKafkaPublisher implements PaymentCompletedMessagePu
         try {
             PaymentResponseAvroModel model = mapper.paymentCompletedEventToPaymentResponseAvroModel(event);
             producer.send(
-                    configData.getPaymentRequestTopicName(),
+                    configData.getPaymentResponseTopicName(),
                     orderId,
                     model,
                     getCallback(

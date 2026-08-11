@@ -33,7 +33,7 @@ public class CreateOrderKafkaMessagePublisher implements OrderCreatedPaymentRequ
                     configData.getPaymentRequestTopicName(),
                     orderId,
                     model,
-                    getCallback(configData.getPaymentResponseTopicName(), model, orderId, model.getClass().getName())
+                    getCallback(configData.getPaymentRequestTopicName(), model, orderId, model.getClass().getName())
             );
             log.info("OrderCreatedEvent sent to Kafka for order id [{}]", orderId);
         } catch (Exception e) {

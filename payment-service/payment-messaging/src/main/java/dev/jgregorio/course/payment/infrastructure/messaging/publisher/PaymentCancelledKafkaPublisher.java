@@ -28,7 +28,7 @@ public class PaymentCancelledKafkaPublisher implements PaymentCancelledMessagePu
         try {
             PaymentResponseAvroModel model = mapper.paymentCancelledEventToPaymentResponseAvroModel(event);
             producer.send(
-                    configData.getPaymentRequestTopicName(),
+                    configData.getPaymentResponseTopicName(),
                     orderId,
                     model,
                     getCallback(
