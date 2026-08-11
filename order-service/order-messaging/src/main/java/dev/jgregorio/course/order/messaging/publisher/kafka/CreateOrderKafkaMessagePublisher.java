@@ -25,7 +25,7 @@ public class CreateOrderKafkaMessagePublisher implements OrderCreatedPaymentRequ
     @Override
     public void publish(OrderCreatedEvent event) {
         String orderId = event.getOrder().getId().getValue().toString();
-        log.info("Received OrderCreatedEvent for order [{}]", orderId);
+        log.info("Publishing OrderCreatedEvent for order [{}]", orderId);
         try {
             PaymentRequestAvroModel model = mapper.orderCreatedEventToPaymentRequestAvroModel(event);
 
@@ -35,9 +35,9 @@ public class CreateOrderKafkaMessagePublisher implements OrderCreatedPaymentRequ
                     model,
                     getCallback(configData.getPaymentResponseTopicName(), model, orderId, model.getClass().getName())
             );
-            log.info("PaymentRequestAvroModel sent to Kafka for order id [{}]", orderId);
+            log.info("OrderCreatedEvent sent to Kafka for order id [{}]", orderId);
         } catch (Exception e) {
-            log.error("Error while sending PaymentRequestAvroModel message to kafka for order id [{}]", orderId, e);
+            log.error("Error while sending OrderCreatedEvent message to kafka for order id [{}]", orderId, e);
         }
     }
 }
