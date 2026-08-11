@@ -13,7 +13,7 @@ public class KafkaMessageHelper {
         return (result, ex) -> {
             if (ex == null) {
                 RecordMetadata metadata = result.getRecordMetadata();
-                log.info("Received successful response from Kafka for order id [{}], topic [{}], partition [{}], offset [{}], timestamp [{}]",
+                log.info("Successfully sent message to Kafka for order [{}], topic [{}], partition [{}], offset [{}], timestamp [{}]",
                         id,
                         metadata.topic(),
                         metadata.partition(),
