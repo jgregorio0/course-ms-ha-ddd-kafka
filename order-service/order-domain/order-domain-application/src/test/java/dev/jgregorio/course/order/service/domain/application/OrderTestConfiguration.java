@@ -1,12 +1,9 @@
 package dev.jgregorio.course.order.service.domain.application;
 
 import dev.jgregorio.course.order.service.domain.application.ports.out.ai.order.OrderNoteInterpreter;
-import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.payment.OrderCancelledPaymentRequestMessagePublisher;
-import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.payment.OrderCreatedPaymentRequestMessagePublisher;
-import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.restaurant.approval.OrderPaidRestaurantRequestMessagePublisher;
-import dev.jgregorio.course.order.service.domain.application.ports.out.repository.CustomerRepository;
-import dev.jgregorio.course.order.service.domain.application.ports.out.repository.OrderRepository;
-import dev.jgregorio.course.order.service.domain.application.ports.out.repository.RestaurantRepository;
+import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.payment.PaymentRequestMessagePublisher;
+import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.restaurant.approval.ApprovalRequestMessagePublisher;
+import dev.jgregorio.course.order.service.domain.application.ports.out.repository.*;
 import dev.jgregorio.course.order.service.domain.core.domain.OrderDomainService;
 import dev.jgregorio.course.order.service.domain.core.domain.OrderDomainServiceImpl;
 import org.mockito.Mockito;
@@ -16,18 +13,13 @@ import org.springframework.context.annotation.Bean;
 @SpringBootApplication(scanBasePackages = "dev.jgregorio.course")
 public class OrderTestConfiguration {
     @Bean
-    public OrderCreatedPaymentRequestMessagePublisher orderCreatedPaymentRequestMessagePublisher() {
-        return Mockito.mock(OrderCreatedPaymentRequestMessagePublisher.class);
+    public PaymentRequestMessagePublisher paymentRequestMessagePublisher() {
+        return Mockito.mock(PaymentRequestMessagePublisher.class);
     }
 
     @Bean
-    public OrderCancelledPaymentRequestMessagePublisher orderCancelledPaymentRequestMessagePublisher() {
-        return Mockito.mock(OrderCancelledPaymentRequestMessagePublisher.class);
-    }
-
-    @Bean
-    public OrderPaidRestaurantRequestMessagePublisher orderPaidRestaurantRequestMessagePublisher() {
-        return Mockito.mock(OrderPaidRestaurantRequestMessagePublisher.class);
+    public ApprovalRequestMessagePublisher approvalRequestMessagePublisher() {
+        return Mockito.mock(ApprovalRequestMessagePublisher.class);
     }
 
     @Bean
@@ -55,5 +47,13 @@ public class OrderTestConfiguration {
         return Mockito.mock(OrderNoteInterpreter.class);
     }
 
+    @Bean
+    public PaymentOutboxRepository paymentOutboxRepository() {
+        return Mockito.mock(PaymentOutboxRepository.class);
+    }
 
+    @Bean
+    public ApprovalOutboxRepository approvalOutboxRepository() {
+        return Mockito.mock(ApprovalOutboxRepository.class);
+    }
 }

@@ -1,9 +1,11 @@
 package dev.jgregorio.course.order.service.domain.application;
 
 import dev.jgregorio.course.common.domain.valueobject.OrderId;
+import dev.jgregorio.course.common.domain.valueobject.OrderStatus;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.OrderRepository;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.Order;
 import dev.jgregorio.course.order.service.domain.core.domain.exception.OrderNotFoundException;
+import dev.jgregorio.course.saga.SagaStatus;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -30,6 +32,21 @@ public class OrderSagaHelper {
 
     public void saveOrder(Order order) {
         repository.save(order);
+    }
+
+    public SagaStatus orderStatusToSagaStatus(OrderStatus orderStatus) {
+        switch (orderStatus) {
+            case PAID:
+                return SagaStatus.PROCESSING;
+            case APPROVED:
+                return SagaStatus.SUCCEEDED;
+            case CANCELLING:
+                return SagaStatus.COMPENSATING;
+            case CANCELLED:
+                return SagaStatus.COMPENSATED;
+            default:
+                return SagaStatus.STARTED;
+        }
     }
 
 }

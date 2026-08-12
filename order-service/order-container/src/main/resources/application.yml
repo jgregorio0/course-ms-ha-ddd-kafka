@@ -65,6 +65,8 @@ order-service:
       max-attempts: 3 # maximum number of attempts to request AI
       prompt-template: classpath:/templates/order-interpreter-prompt.st
       system-prompt-template: classpath:/templates/order-interpreter-system-prompt.st
+  outbox-scheduler-fixed-rate: 10000
+  outbox-scheduler-initial-delay: 10000
 
 # Logging level configuration
 logging:

@@ -1,17 +1,20 @@
 package dev.jgregorio.course.order.service.domain.application.mapper;
 
-import dev.jgregorio.course.common.domain.valueobject.CustomerId;
-import dev.jgregorio.course.common.domain.valueobject.Money;
-import dev.jgregorio.course.common.domain.valueobject.ProductId;
-import dev.jgregorio.course.common.domain.valueobject.RestaurantId;
+import dev.jgregorio.course.common.domain.valueobject.*;
 import dev.jgregorio.course.order.service.domain.application.dto.create.CreateOrderCommand;
 import dev.jgregorio.course.order.service.domain.application.dto.create.CreateOrderResponse;
 import dev.jgregorio.course.order.service.domain.application.dto.create.OrderAddress;
 import dev.jgregorio.course.order.service.domain.application.dto.track.TrackOrderResponse;
+import dev.jgregorio.course.order.service.domain.application.outbox.model.payment.OrderPaymentEventPayload;
+import dev.jgregorio.course.order.service.domain.application.outbox.model.restaurant.OrderApprovalEventPayload;
+import dev.jgregorio.course.order.service.domain.application.outbox.model.restaurant.OrderApprovalEventProduct;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.Order;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.OrderItem;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.Product;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.Restaurant;
+import dev.jgregorio.course.order.service.domain.core.domain.event.OrderCancelledEvent;
+import dev.jgregorio.course.order.service.domain.core.domain.event.OrderCreatedEvent;
+import dev.jgregorio.course.order.service.domain.core.domain.event.OrderPaidEvent;
 import dev.jgregorio.course.order.service.domain.core.domain.valueobject.StreetAddress;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.stereotype.Component;
@@ -68,6 +71,48 @@ public class OrderDataMapper {
                 .orderTrackingId(order.getTrackingId().getValue())
                 .status(order.getStatus())
                 .failures(order.getFailures())
+                .build();
+    }
+
+    public OrderPaymentEventPayload orderCreatedEventToOrderPaymentEventPayload(OrderCreatedEvent event) {
+        return OrderPaymentEventPayload.builder()
+                .customerId(event.getOrder().getCustomerId().getValue().toString())
+                .orderId(event.getOrder().getId().getValue().toString())
+                .price(event.getOrder().getPrice().getAmount())
+                .createdAt(event.getCreatedAt())
+                .paymentOrderStatus(PaymentOrderStatus.PENDING.name())
+                .build();
+    }
+
+    public OrderApprovalEventPayload orderPaidToOrderApprovalEventPayload(OrderPaidEvent event) {
+        return OrderApprovalEventPayload.builder()
+                .orderId(event.getOrder().getId().getValue().toString())
+                .restaurantId(event.getOrder().getRestaurantId().getValue().toString())
+                .restaurantOrderStatus(OrderStatus.PAID.name())
+                .products(orderItemsToOrderApprovalEventProducts(event.getOrder().getItems()))
+                .price(event.getOrder().getPrice().getAmount())
+                .createdAt(event.getCreatedAt())
+                .build();
+    }
+
+    private static List<OrderApprovalEventProduct> orderItemsToOrderApprovalEventProducts(List<OrderItem> orderItems) {
+        return orderItems.stream()
+                .map(item ->
+                        OrderApprovalEventProduct.builder()
+                                .id(item.getProduct().getId().getValue().toString())
+                                .quantity(item.getQuantity())
+                                .build())
+                .toList();
+    }
+
+    public OrderPaymentEventPayload orderCancelledEventToOrderPaymentEventPayload(
+            OrderCancelledEvent event) {
+        return OrderPaymentEventPayload.builder()
+                .customerId(event.getOrder().getCustomerId().getValue().toString())
+                .orderId(event.getOrder().getId().getValue().toString())
+                .price(event.getOrder().getPrice().getAmount())
+                .createdAt(event.getCreatedAt())
+                .paymentOrderStatus(PaymentOrderStatus.CANCELLED.name())
                 .build();
     }
 }

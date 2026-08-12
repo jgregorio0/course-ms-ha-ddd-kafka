@@ -2,7 +2,7 @@ package dev.jgregorio.course.order.service.domain.application;
 
 import dev.jgregorio.course.order.service.domain.application.dto.message.RestaurantApprovalResponse;
 import dev.jgregorio.course.order.service.domain.application.ports.in.message.listener.restaurant.approval.RestaurantApprovalResponseMessageListener;
-import dev.jgregorio.course.order.service.domain.core.domain.event.OrderCancelledEvent;
+import dev.jgregorio.course.order.service.domain.application.saga.OrderApprovalSaga;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -26,10 +26,9 @@ public class RestaurantApprovalResponseMessageListenerImpl implements Restaurant
 
     @Override
     public void rejected(RestaurantApprovalResponse response) {
-        OrderCancelledEvent event = orderApprovalSaga.rollback(response);
+        orderApprovalSaga.rollback(response);
         log.info("Order [{}] rejected with failures [{}]",
                 response.getOrderId(),
                 String.join(FAILURE_MESSAGE_DELIMITER, response.getFailures()));
-        event.fire();
     }
 }

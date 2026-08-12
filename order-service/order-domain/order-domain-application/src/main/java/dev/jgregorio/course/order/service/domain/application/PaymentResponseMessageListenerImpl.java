@@ -2,7 +2,7 @@ package dev.jgregorio.course.order.service.domain.application;
 
 import dev.jgregorio.course.order.service.domain.application.dto.message.PaymentResponse;
 import dev.jgregorio.course.order.service.domain.application.ports.in.message.listener.payment.PaymentResponseMessageListener;
-import dev.jgregorio.course.order.service.domain.core.domain.event.OrderPaidEvent;
+import dev.jgregorio.course.order.service.domain.application.saga.OrderPaymentSaga;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -20,15 +20,14 @@ public class PaymentResponseMessageListenerImpl implements PaymentResponseMessag
 
     @Override
     public void completed(PaymentResponse response) {
-        OrderPaidEvent event = orderPaymentSaga.process(response);
-        log.info("Payment OrderPaidEvent for order [{}]", response.getOrderId());
-        event.fire();
+        orderPaymentSaga.process(response);
+        log.info("Payment is completed for order [{}]", response.getOrderId());
     }
 
     @Override
     public void cancelled(PaymentResponse response) {
         orderPaymentSaga.rollback(response);
-        log.info("Payment OrderPaymentSaga rollback for order [{}] with failures",
+        log.info("Payment is roll backed for order [{}] with failures",
                 response.getOrderId(),
                 String.join(FAILURE_MESSAGE_DELIMITER, response.getFailures()));
     }

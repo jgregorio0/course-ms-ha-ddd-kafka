@@ -34,7 +34,6 @@ public class OrderCreateHelper {
     private final RestaurantRepository restaurantRepository;
     private final OrderDataMapper orderDataMapper;
     private final OrderNoteInterpreter orderNoteInterpreter;
-    private final OrderCreatedPaymentRequestMessagePublisher createdPublisher;
 
     @Transactional
     public OrderCreatedEvent persistOrder(CreateOrderCommand command) {
@@ -42,7 +41,7 @@ public class OrderCreateHelper {
         Restaurant restaurant = checkRestaurant(command);
         Order order = orderDataMapper.createOrderCommandToOrder(command);
         updateOrderPreferences(order, command.getOrderNotes());
-        OrderCreatedEvent orderCreatedEvent = orderDomainService.initiate(order, restaurant, createdPublisher);
+        OrderCreatedEvent orderCreatedEvent = orderDomainService.initiate(order, restaurant);
         Order savedOrder = saveOrder(order);
         log.info("Order with id [{}] created", savedOrder.getId().getValue());
         return orderCreatedEvent;
