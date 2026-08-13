@@ -7,5 +7,5 @@ import java.util.function.BiConsumer;
 
 public interface PaymentRequestMessagePublisher {
 
-    void publish(OrderPaymentOutboxMessage message, BiConsumer<OrderPaymentOutboxMessage, OutboxStatus> consumer);
+    void publish(OrderPaymentOutboxMessage message, BiConsumer<OrderPaymentOutboxMessage, OutboxStatus> callback);
 }

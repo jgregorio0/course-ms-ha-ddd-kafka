@@ -1,4 +1,4 @@
-package dev.jgregorio.course.outbox.scheduler.approval;
+package dev.jgregorio.course.order.service.domain.application.outbox.scheduler.approval;
 
 import dev.jgregorio.course.common.domain.valueobject.OrderStatus;
 import dev.jgregorio.course.order.service.domain.application.outbox.model.restaurant.OrderApprovalEventPayload;

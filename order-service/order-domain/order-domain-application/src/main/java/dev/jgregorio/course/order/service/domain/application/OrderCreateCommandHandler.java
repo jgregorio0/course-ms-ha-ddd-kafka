@@ -5,7 +5,7 @@ import dev.jgregorio.course.order.service.domain.application.dto.create.CreateOr
 import dev.jgregorio.course.order.service.domain.application.mapper.OrderDataMapper;
 import dev.jgregorio.course.order.service.domain.core.domain.event.OrderCreatedEvent;
 import dev.jgregorio.course.outbox.OutboxStatus;
-import dev.jgregorio.course.outbox.scheduler.payment.PaymentOutboxHelper;
+import dev.jgregorio.course.order.service.domain.application.outbox.scheduler.payment.PaymentOutboxHelper;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;

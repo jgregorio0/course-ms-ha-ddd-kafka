@@ -5,8 +5,10 @@ import dev.jgregorio.course.kafka.order.avro.model.OrderApprovalStatus;
 import dev.jgregorio.course.kafka.order.avro.model.RestaurantApprovalResponseAvroModel;
 import dev.jgregorio.course.order.messaging.mapper.OrderMessagingDataMapper;
 import dev.jgregorio.course.order.service.domain.application.ports.in.message.listener.restaurant.approval.RestaurantApprovalResponseMessageListener;
+import dev.jgregorio.course.order.service.domain.core.domain.exception.OrderNotFoundException;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.handler.annotation.Header;
@@ -39,14 +41,23 @@ public class RestaurantApprovalResponseKafkaListener implements KafkaConsumer<Re
                 offsets);
 
         messages.forEach(response -> {
-            if (OrderApprovalStatus.APPROVED == response.getOrderApprovalStatus()) {
-                log.info("Processing approval for order id [{}]", response.getOrderId());
-                listener.approved(mapper.approvalResponseAvroModelToApprovalResponse(response));
-            } else if (OrderApprovalStatus.REJECTED == response.getOrderApprovalStatus()) {
-                log.info("Processing rejection for order id [{}] and messages [{}]",
-                        response.getOrderId(),
-                        String.join(FAILURE_MESSAGE_DELIMITER, response.getFailureMessages()));
-                listener.rejected(mapper.approvalResponseAvroModelToApprovalResponse(response));
+            try {
+                if (OrderApprovalStatus.APPROVED == response.getOrderApprovalStatus()) {
+                    log.info("Processing approval for order id [{}]", response.getOrderId());
+                    listener.approved(mapper.approvalResponseAvroModelToApprovalResponse(response));
+                } else if (OrderApprovalStatus.REJECTED == response.getOrderApprovalStatus()) {
+                    log.info("Processing rejection for order id [{}] and messages [{}]",
+                            response.getOrderId(),
+                            String.join(FAILURE_MESSAGE_DELIMITER, response.getFailureMessages()));
+                    listener.rejected(mapper.approvalResponseAvroModelToApprovalResponse(response));
+                }
+            } catch (OptimisticLockingFailureException e) {
+                // NOTE prevent optimistic locking failure throwing an exception.
+                // Other thread has processed the message already. Kafka should not process the message agan.
+                log.warn("Optimistic locking failed for order id [{}]", response.getOrderId());
+            } catch (OrderNotFoundException e) {
+                // NOTE prevent order not found throwing an exception. This message cannot be processed.
+                log.error("Order not found for order id [{}]", response.getOrderId());
             }
         });
 

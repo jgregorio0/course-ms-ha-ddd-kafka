@@ -1,4 +1,4 @@
-package dev.jgregorio.course.outbox.scheduler.payment;
+package dev.jgregorio.course.order.service.domain.application.outbox.scheduler.payment;
 
 import dev.jgregorio.course.order.service.domain.application.outbox.model.payment.OrderPaymentOutboxMessage;
 import dev.jgregorio.course.outbox.OutboxScheduler;

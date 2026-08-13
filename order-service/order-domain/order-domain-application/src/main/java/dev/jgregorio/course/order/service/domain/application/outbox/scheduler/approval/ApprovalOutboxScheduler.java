@@ -1,12 +1,9 @@
-package dev.jgregorio.course.outbox.scheduler.approval;
+package dev.jgregorio.course.order.service.domain.application.outbox.scheduler.approval;
 
-import dev.jgregorio.course.order.service.domain.application.outbox.model.payment.OrderPaymentOutboxMessage;
 import dev.jgregorio.course.order.service.domain.application.outbox.model.restaurant.OrderApprovalOutboxMessage;
-import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.payment.PaymentRequestMessagePublisher;
 import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.restaurant.approval.ApprovalRequestMessagePublisher;
 import dev.jgregorio.course.outbox.OutboxScheduler;
 import dev.jgregorio.course.outbox.OutboxStatus;
-import dev.jgregorio.course.outbox.scheduler.payment.PaymentOutboxHelper;
 import dev.jgregorio.course.saga.SagaStatus;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -61,6 +58,4 @@ public class ApprovalOutboxScheduler implements OutboxScheduler {
         helper.save(message);
         log.info("OrderApprovalOutboxMessage [{}] is updated with status [{}]", message.getId(), outboxStatus);
     }
-
-
 }

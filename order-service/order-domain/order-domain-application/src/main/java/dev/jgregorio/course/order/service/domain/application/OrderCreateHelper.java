@@ -4,7 +4,6 @@ import dev.jgregorio.course.common.domain.valueobject.OrderPreferences;
 import dev.jgregorio.course.order.service.domain.application.dto.create.CreateOrderCommand;
 import dev.jgregorio.course.order.service.domain.application.mapper.OrderDataMapper;
 import dev.jgregorio.course.order.service.domain.application.ports.out.ai.order.OrderNoteInterpreter;
-import dev.jgregorio.course.order.service.domain.application.ports.out.message.publisher.payment.OrderCreatedPaymentRequestMessagePublisher;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.CustomerRepository;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.OrderRepository;
 import dev.jgregorio.course.order.service.domain.application.ports.out.repository.RestaurantRepository;

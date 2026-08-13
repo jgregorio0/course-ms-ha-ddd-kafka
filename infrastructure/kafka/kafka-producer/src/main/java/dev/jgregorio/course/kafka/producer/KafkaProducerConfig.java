@@ -1,5 +1,6 @@
 package dev.jgregorio.course.kafka.producer;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.jgregorio.course.kafka.config.KafkaConfigData;
 import dev.jgregorio.course.kafka.config.KafkaProducerConfigData;
 import io.confluent.kafka.serializers.KafkaAvroSerializerConfig;
@@ -46,5 +47,10 @@ public class KafkaProducerConfig<K extends Serializable, V extends SpecificRecor
     @Bean
     public KafkaTemplate<K, V> kafkaTemplate() {
         return new KafkaTemplate<>(producerFactory());
+    }
+
+    @Bean
+    public ObjectMapper objectMapper() {
+        return new ObjectMapper();
     }
 }
