@@ -4,14 +4,12 @@ import dev.jgregorio.course.common.domain.valueobject.*;
 import dev.jgregorio.course.order.service.domain.application.dto.create.CreateOrderCommand;
 import dev.jgregorio.course.order.service.domain.application.dto.create.CreateOrderResponse;
 import dev.jgregorio.course.order.service.domain.application.dto.create.OrderAddress;
+import dev.jgregorio.course.order.service.domain.application.dto.message.CustomerModel;
 import dev.jgregorio.course.order.service.domain.application.dto.track.TrackOrderResponse;
 import dev.jgregorio.course.order.service.domain.application.outbox.model.payment.OrderPaymentEventPayload;
 import dev.jgregorio.course.order.service.domain.application.outbox.model.restaurant.OrderApprovalEventPayload;
 import dev.jgregorio.course.order.service.domain.application.outbox.model.restaurant.OrderApprovalEventProduct;
-import dev.jgregorio.course.order.service.domain.core.domain.entity.Order;
-import dev.jgregorio.course.order.service.domain.core.domain.entity.OrderItem;
-import dev.jgregorio.course.order.service.domain.core.domain.entity.Product;
-import dev.jgregorio.course.order.service.domain.core.domain.entity.Restaurant;
+import dev.jgregorio.course.order.service.domain.core.domain.entity.*;
 import dev.jgregorio.course.order.service.domain.core.domain.event.OrderCancelledEvent;
 import dev.jgregorio.course.order.service.domain.core.domain.event.OrderCreatedEvent;
 import dev.jgregorio.course.order.service.domain.core.domain.event.OrderPaidEvent;
@@ -116,4 +114,13 @@ public class OrderDataMapper {
                 .build();
     }
 
+
+    public Customer toCustomer(
+            CustomerModel model) {
+        return new Customer(
+                new CustomerId(UUID.fromString(model.getId())),
+                model.getUsername(),
+                model.getFistName(),
+                model.getLastName());
+    }
 }

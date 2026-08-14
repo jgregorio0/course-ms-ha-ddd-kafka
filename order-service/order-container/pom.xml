@@ -11,8 +11,6 @@
 
     <artifactId>order-container</artifactId>
 
-    <properties>
-    </properties>
     <dependencies>
         <dependency>
             <groupId>dev.jgregorio.course</groupId>
@@ -52,7 +50,8 @@
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
+                <artifactId>spring-boot-maven-plugin</artifactId><!-- Specify a stable Spring Boot plugin version -->
+                <version>${spring-boot.version}</version>
                 <configuration>
                     <image>
                         <name>${project.groupId}/order.service:${project.version}</name>

@@ -63,4 +63,7 @@ Course: [Microservices: Clean Architecture, DDD, SAGA, Outbox & Kafka](https://s
 
 # Send order flow
 
-[post_order.md](order-service/order-application/src/test/resources/order/creation/post_order.md)
+1. Create customers
+   [post_customer.md](customer-service/customer-application/src/test/resources/post_customer.md)
+2. Create orders
+   [post_order.md](order-service/order-application/src/test/resources/order/creation/post_order.md)

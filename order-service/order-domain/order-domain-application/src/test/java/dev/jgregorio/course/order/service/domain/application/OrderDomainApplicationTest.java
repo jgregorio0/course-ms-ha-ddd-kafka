@@ -10,7 +10,10 @@ import dev.jgregorio.course.order.service.domain.application.outbox.model.paymen
 import dev.jgregorio.course.order.service.domain.application.outbox.model.payment.OrderPaymentOutboxMessage;
 import dev.jgregorio.course.order.service.domain.application.ports.in.service.OrderApplicationService;
 import dev.jgregorio.course.order.service.domain.application.ports.out.ai.order.OrderNoteInterpreter;
-import dev.jgregorio.course.order.service.domain.application.ports.out.repository.*;
+import dev.jgregorio.course.order.service.domain.application.ports.out.repository.CustomerRepository;
+import dev.jgregorio.course.order.service.domain.application.ports.out.repository.OrderRepository;
+import dev.jgregorio.course.order.service.domain.application.ports.out.repository.PaymentOutboxRepository;
+import dev.jgregorio.course.order.service.domain.application.ports.out.repository.RestaurantRepository;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.Customer;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.Order;
 import dev.jgregorio.course.order.service.domain.core.domain.entity.Product;

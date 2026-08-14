@@ -15,12 +15,6 @@ spring:
     open-in-view: false
     # Logs executed SQL statements to the console
     show-sql: false
-    # Specifies the Hibernate dialect to adapt generated SQL to PostgreSQL-specific syntax
-    database-platform: org.hibernate.dialect.PostgreSQL9Dialect
-    properties:
-      hibernate:
-        # Reaffirms the database dialect at the Hibernate internal configuration level
-        dialect: org.hibernate.dialect.PostgreSQL9Dialect
   datasource:
     # binaryTransfer=true forces data to be transfered in binary. Improves performance avoiding data conversion.
     # reWriteBatchedInserts=true forces multiple individual inserts to be converted to a single batch insert.
@@ -29,7 +23,7 @@ spring:
     # Database username for PostgreSQL connection
     username: postgres
     # Database password for the specified user
-    password: admin
+    password: postgres
     # Fully qualified class name of the PostgreSQL JDBC driver
     driver-class-name: org.postgresql.Driver
   sql:
@@ -38,8 +32,6 @@ spring:
       platform: postgres
       # Location of the SQL script used to create or initialize the database schema
       schema-locations: classpath:init-schema.sql
-      # Location of the SQL script used to populate the database with initial data
-      data-locations: init-data.sql
       # Execution mode for initialization scripts ('always' runs scripts on every application startup)
       mode: always
 

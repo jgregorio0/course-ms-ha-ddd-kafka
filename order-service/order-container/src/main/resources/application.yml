@@ -58,6 +58,7 @@ order-service:
   restaurant-approval-request-topic-name: restaurant-approval-request
   # Kafka topic name for consuming restaurant approval responses
   restaurant-approval-response-topic-name: restaurant-approval-response
+  customer-topic-name: customer
   ai:
     #    provider: anthropic
     provider: ollama
@@ -117,6 +118,7 @@ kafka-consumer-config:
   consumer-group-id: order-service-group
   payment-consumer-group-id: payment-topic-consumer
   restaurant-approval-consumer-group-id: restaurant-approval-topic-consumer
+  customer-group-id: customer-topic-consumer
   # Defines offset reset behavior when no initial offset exists ('earliest' reads from the beginning)
   auto-offset-reset: earliest
   # Configuration key indicating whether to use SpecificRecord for Avro deserialization

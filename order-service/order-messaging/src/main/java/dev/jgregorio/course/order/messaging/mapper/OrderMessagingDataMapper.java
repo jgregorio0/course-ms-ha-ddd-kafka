@@ -2,6 +2,7 @@ package dev.jgregorio.course.order.messaging.mapper;
 
 
 import dev.jgregorio.course.kafka.order.avro.model.*;
+import dev.jgregorio.course.order.service.domain.application.dto.message.CustomerModel;
 import dev.jgregorio.course.order.service.domain.application.dto.message.PaymentResponse;
 import dev.jgregorio.course.order.service.domain.application.dto.message.RestaurantApprovalResponse;
 import dev.jgregorio.course.order.service.domain.application.outbox.model.payment.OrderPaymentEventPayload;
@@ -134,5 +135,15 @@ public class OrderMessagingDataMapper {
                         .setQuantity(p.getQuantity())
                         .build())
                 .toList();
+    }
+
+
+    public CustomerModel toCustomerModel(CustomerAvroModel model) {
+        return CustomerModel.builder()
+                .id(model.getId().toString())
+                .username(model.getUsername())
+                .fistName(model.getFirstName())
+                .lastName(model.getLastName())
+                .build();
     }
 }

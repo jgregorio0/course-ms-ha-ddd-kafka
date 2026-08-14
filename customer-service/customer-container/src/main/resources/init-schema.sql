@@ -13,7 +13,7 @@ CREATE TABLE customer.customers
     username   character varying COLLATE pg_catalog."default",
     first_name character varying COLLATE pg_catalog."default",
     last_name  character varying COLLATE pg_catalog."default",
-    CONSTRAINT orders_pkey PRIMARY KEY (id)
+    CONSTRAINT customers_pkey PRIMARY KEY (id)
 );
 
 DROP
