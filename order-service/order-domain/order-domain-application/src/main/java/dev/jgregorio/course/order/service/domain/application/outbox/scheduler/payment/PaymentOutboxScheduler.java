@@ -11,9 +11,12 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+
+import static dev.jgregorio.course.common.domain.DomainConstants.UTC_ZONE;
 
 @Slf4j
 @Component
@@ -53,6 +56,7 @@ public class PaymentOutboxScheduler implements OutboxScheduler {
 
     private void updateOutboxStatus(OrderPaymentOutboxMessage message, OutboxStatus outboxStatus) {
         message.setOutboxStatus(outboxStatus);
+        message.setProcessedAt(ZonedDateTime.now(UTC_ZONE));
         helper.save(message);
         log.info("OrderPaymentOutboxMessage [{}] is updated with status [{}]", message.getId(), outboxStatus);
     }

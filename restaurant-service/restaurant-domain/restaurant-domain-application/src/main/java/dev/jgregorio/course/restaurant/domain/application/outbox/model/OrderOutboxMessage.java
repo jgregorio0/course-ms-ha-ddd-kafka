@@ -28,4 +28,7 @@ public class OrderOutboxMessage {
         this.outboxStatus = outboxStatus;
     }
 
+    public void setProcessedAt(ZonedDateTime processedAt) {
+        this.processedAt = processedAt;
+    }
 }

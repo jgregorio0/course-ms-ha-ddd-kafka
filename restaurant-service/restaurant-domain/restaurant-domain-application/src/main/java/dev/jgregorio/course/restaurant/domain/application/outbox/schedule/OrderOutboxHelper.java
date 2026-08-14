@@ -12,10 +12,12 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
 
+import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import static dev.jgregorio.course.common.domain.DomainConstants.UTC_ZONE;
 import static dev.jgregorio.course.saga.order.SagaConstants.ORDER_SAGA_NAME;
 
 @Slf4j
@@ -84,7 +86,8 @@ public class OrderOutboxHelper {
     @Transactional
     public void updateOutboxStatus(OrderOutboxMessage message, OutboxStatus outboxStatus) {
         message.setOutboxStatus(outboxStatus);
+        message.setProcessedAt(ZonedDateTime.now(UTC_ZONE));
         save(message);
-        log.info("ApprovalOutboxMessage [{}] is updated with status [{}]", message.getId(), outboxStatus);
+        log.info("OrderOutboxMessage [{}] is updated with status [{}]", message.getId(), outboxStatus);
     }
 }
