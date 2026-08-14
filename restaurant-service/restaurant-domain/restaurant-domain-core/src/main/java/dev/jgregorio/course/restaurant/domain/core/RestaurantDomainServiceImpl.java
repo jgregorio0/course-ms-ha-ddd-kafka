@@ -1,8 +1,6 @@
 package dev.jgregorio.course.restaurant.domain.core;
 
-import dev.jgregorio.course.common.domain.event.DomainEventPublisher;
 import dev.jgregorio.course.common.domain.valueobject.OrderApprovalStatus;
-import dev.jgregorio.course.restaurant.domain.core.entity.OrderApproval;
 import dev.jgregorio.course.restaurant.domain.core.entity.Restaurant;
 import dev.jgregorio.course.restaurant.domain.core.event.OrderApprovalEvent;
 import dev.jgregorio.course.restaurant.domain.core.event.OrderApprovedEvent;
@@ -18,7 +16,7 @@ import static dev.jgregorio.course.common.domain.DomainConstants.UTC_ZONE;
 public class RestaurantDomainServiceImpl implements RestaurantDomainService {
 
     @Override
-    public OrderApprovalEvent approve(Restaurant restaurant, List<String> failures, DomainEventPublisher<OrderApprovedEvent> approvedPublisher, DomainEventPublisher<OrderRejectedEvent> rejectedPublisher) {
+    public OrderApprovalEvent approve(Restaurant restaurant, List<String> failures) {
         log.info("Validating order [{}]", restaurant.getOrderDetail().getId().getValue());
         restaurant.validateOrder(failures);
         if (!failures.isEmpty()) {
