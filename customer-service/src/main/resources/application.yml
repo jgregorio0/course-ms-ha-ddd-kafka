@@ -34,8 +34,8 @@ spring:
       # Specifies the target database platform for initial SQL script execution
       platform: postgres
       # Location of the SQL script used to create or initialize the database schema
-      schema: classpath:init-schema.sql
+      schema-locations: classpath:init-schema.sql
       # Location of the SQL script used to populate the database with initial data
-      data: classpath:init-data.sql
+      data-locations: init-data.sql
       # Execution mode for initialization scripts ('always' runs scripts on every application startup)
       mode: always

@@ -28,9 +28,12 @@ spring:
       # Specifies the target database platform for initial SQL script execution
       platform: postgres
       # Location of the SQL script used to create or initialize the database schema
-      schema: classpath:init-schema.sql
       # Execution mode for initialization scripts ('always' runs scripts on every application startup)
       mode: always
+      # Location of the SQL script used to create or initialize the database schema
+      schema-locations: classpath:init-schema.sql
+      # Location of the SQL script used to populate the database with initial data
+      data-locations: init-data.sql
 
 # Custom domain configuration for the Restaurant Service microservice
 restaurant-service:
