@@ -88,12 +88,14 @@ services:
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --delete --if-exists --topic payment-response
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --delete --if-exists --topic restaurant-approval-request
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --delete --if-exists --topic restaurant-approval-response
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --delete --if-exists --topic customer
       
       echo 'Creating Kafka topics with replication factor 3...'
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --create --if-not-exists --topic payment-request --partitions 3 --replication-factor 3
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --create --if-not-exists --topic payment-response --partitions 3 --replication-factor 3
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --create --if-not-exists --topic restaurant-approval-request --partitions 3 --replication-factor 3
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --create --if-not-exists --topic restaurant-approval-response --partitions 3 --replication-factor 3
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --create --if-not-exists --topic customer --partitions 3 --replication-factor 3
       
       echo '--------------------------------------------------'
       echo 'Successfully created topics in 3-node cluster:'
