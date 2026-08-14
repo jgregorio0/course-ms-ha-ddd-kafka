@@ -3,7 +3,7 @@ package dev.jgregorio.course.payment.infrastructure.messaging.listener;
 import dev.jgregorio.course.kafka.consumer.service.KafkaConsumer;
 import dev.jgregorio.course.kafka.order.avro.model.PaymentOrderStatus;
 import dev.jgregorio.course.kafka.order.avro.model.PaymentRequestAvroModel;
-import dev.jgregorio.course.payment.domain.application.ports.in.message.listener.PaymentRequestMessageListener;
+import dev.jgregorio.course.payment.application.ports.in.message.listener.PaymentRequestMessageListener;
 import dev.jgregorio.course.payment.infrastructure.messaging.mapper.PaymentMessagingDataMapper;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

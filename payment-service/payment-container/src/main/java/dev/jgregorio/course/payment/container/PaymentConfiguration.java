@@ -1,7 +1,7 @@
 package dev.jgregorio.course.payment.container;
 
-import dev.jgregorio.course.payment.domain.PaymentDomainService;
-import dev.jgregorio.course.payment.domain.PaymentDomainServiceImpl;
+import dev.jgregorio.course.payment.PaymentDomainService;
+import dev.jgregorio.course.payment.PaymentDomainServiceImpl;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

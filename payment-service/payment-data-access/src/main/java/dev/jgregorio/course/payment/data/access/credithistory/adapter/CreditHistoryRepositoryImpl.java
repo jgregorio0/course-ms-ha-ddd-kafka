@@ -5,8 +5,8 @@ import dev.jgregorio.course.common.domain.valueobject.CustomerId;
 import dev.jgregorio.course.payment.data.access.credithistory.entity.CreditHistoryEntity;
 import dev.jgregorio.course.payment.data.access.credithistory.mapper.CreditHistoryDataAccessMapper;
 import dev.jgregorio.course.payment.data.access.credithistory.repository.CreditHistoryJpaRepository;
-import dev.jgregorio.course.payment.domain.application.ports.out.repository.CreditHistoryRepository;
-import dev.jgregorio.course.payment.domain.entity.CreditHistory;
+import dev.jgregorio.course.payment.application.ports.out.repository.CreditHistoryRepository;
+import dev.jgregorio.course.payment.entity.CreditHistory;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

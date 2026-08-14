@@ -4,8 +4,8 @@ package dev.jgregorio.course.payment.data.access.creditentry.mapper;
 import dev.jgregorio.course.common.domain.valueobject.CustomerId;
 import dev.jgregorio.course.common.domain.valueobject.Money;
 import dev.jgregorio.course.payment.data.access.creditentry.entity.CreditEntryEntity;
-import dev.jgregorio.course.payment.domain.entity.CreditEntry;
-import dev.jgregorio.course.payment.domain.valueobject.CreditEntryId;
+import dev.jgregorio.course.payment.entity.CreditEntry;
+import dev.jgregorio.course.payment.valueobject.CreditEntryId;
 import org.springframework.stereotype.Component;
 
 @Component

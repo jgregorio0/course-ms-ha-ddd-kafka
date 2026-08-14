@@ -4,8 +4,8 @@ package dev.jgregorio.course.payment.data.access.creditentry.adapter;
 import dev.jgregorio.course.common.domain.valueobject.CustomerId;
 import dev.jgregorio.course.payment.data.access.creditentry.mapper.CreditEntryDataAccessMapper;
 import dev.jgregorio.course.payment.data.access.creditentry.repository.CreditEntryJpaRepository;
-import dev.jgregorio.course.payment.domain.application.ports.out.repository.CreditEntryRepository;
-import dev.jgregorio.course.payment.domain.entity.CreditEntry;
+import dev.jgregorio.course.payment.application.ports.out.repository.CreditEntryRepository;
+import dev.jgregorio.course.payment.entity.CreditEntry;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 

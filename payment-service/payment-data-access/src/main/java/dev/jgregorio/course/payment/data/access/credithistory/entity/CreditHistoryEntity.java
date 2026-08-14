@@ -1,7 +1,7 @@
 package dev.jgregorio.course.payment.data.access.credithistory.entity;
 
 
-import dev.jgregorio.course.payment.domain.valueobject.TransactionType;
+import dev.jgregorio.course.payment.valueobject.TransactionType;
 import jakarta.persistence.*;
 import lombok.*;
 

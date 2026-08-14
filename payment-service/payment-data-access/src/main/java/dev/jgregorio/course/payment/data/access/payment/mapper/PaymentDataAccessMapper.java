@@ -5,8 +5,8 @@ import dev.jgregorio.course.common.domain.valueobject.CustomerId;
 import dev.jgregorio.course.common.domain.valueobject.Money;
 import dev.jgregorio.course.common.domain.valueobject.OrderId;
 import dev.jgregorio.course.payment.data.access.payment.entity.PaymentEntity;
-import dev.jgregorio.course.payment.domain.entity.Payment;
-import dev.jgregorio.course.payment.domain.valueobject.PaymentId;
+import dev.jgregorio.course.payment.entity.Payment;
+import dev.jgregorio.course.payment.valueobject.PaymentId;
 import org.springframework.stereotype.Component;
 
 @Component

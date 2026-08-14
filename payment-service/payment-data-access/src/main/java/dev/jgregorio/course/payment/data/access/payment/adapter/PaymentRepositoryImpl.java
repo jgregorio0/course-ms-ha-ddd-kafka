@@ -3,8 +3,8 @@ package dev.jgregorio.course.payment.data.access.payment.adapter;
 
 import dev.jgregorio.course.payment.data.access.payment.mapper.PaymentDataAccessMapper;
 import dev.jgregorio.course.payment.data.access.payment.repository.PaymentJpaRepository;
-import dev.jgregorio.course.payment.domain.application.ports.out.repository.PaymentRepository;
-import dev.jgregorio.course.payment.domain.entity.Payment;
+import dev.jgregorio.course.payment.application.ports.out.repository.PaymentRepository;
+import dev.jgregorio.course.payment.entity.Payment;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 

@@ -97,7 +97,7 @@ CREATE TABLE "order".payment_outbox
 
 CREATE INDEX "payment_outbox_saga_status" ON "order".payment_outbox (type, outbox_status, saga_status);
 
---CREATE UNIQUE INDEX "payment_outbox_saga_id" ON "order".payment_outbox (type, saga_id, saga_status);
+CREATE UNIQUE INDEX "payment_outbox_saga_id" ON "order".payment_outbox (type, saga_id, saga_status);
 
 CREATE TABLE "order".restaurant_approval_outbox
 (
@@ -116,4 +116,4 @@ CREATE TABLE "order".restaurant_approval_outbox
 
 CREATE INDEX "restaurant_approval_outbox_saga_status" ON "order".restaurant_approval_outbox (type, outbox_status, saga_status);
 
---CREATE UNIQUE INDEX "restaurant_approval_outbox_saga_id" ON "order".restaurant_approval_outbox (type, saga_id, saga_status)
+CREATE UNIQUE INDEX "restaurant_approval_outbox_saga_id" ON "order".restaurant_approval_outbox (type, saga_id, saga_status)

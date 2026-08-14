@@ -41,6 +41,8 @@ payment-service:
   payment-request-topic-name: payment-request
   # Kafka topic name for consuming payment response events
   payment-response-topic-name: payment-response
+  outbox-scheduler-fixed-rate: 10000
+  outbox-scheduler-initial-delay: 10000
 
 # Logging level configuration
 logging:
