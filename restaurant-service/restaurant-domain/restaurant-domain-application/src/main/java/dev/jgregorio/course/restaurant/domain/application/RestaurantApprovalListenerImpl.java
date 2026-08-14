@@ -16,7 +16,7 @@ public class RestaurantApprovalListenerImpl implements RestaurantApprovalRequest
 
     @Override
     public void approve(RestaurantApprovalRequest request) {
-        OrderApprovalEvent event = helper.persistOrderApproval(request);
-        event.fire();
+        helper.persistOrderApproval(request);
+        log.info("Order [{}] approval request has been processed");
     }
 }

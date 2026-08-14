@@ -7,6 +7,7 @@ import dev.jgregorio.course.kafka.order.avro.model.OrderApprovalStatus;
 import dev.jgregorio.course.kafka.order.avro.model.RestaurantApprovalRequestAvroModel;
 import dev.jgregorio.course.kafka.order.avro.model.RestaurantApprovalResponseAvroModel;
 import dev.jgregorio.course.restaurant.domain.application.dto.RestaurantApprovalRequest;
+import dev.jgregorio.course.restaurant.domain.application.outbox.model.OrderEventPayload;
 import dev.jgregorio.course.restaurant.domain.core.entity.Product;
 import dev.jgregorio.course.restaurant.domain.core.event.OrderApprovedEvent;
 import dev.jgregorio.course.restaurant.domain.core.event.OrderRejectedEvent;
@@ -64,6 +65,18 @@ public class RestaurantMessagingDataMapper {
                         .collect(Collectors.toList()))
                 .price(model.getPrice())
                 .createdAt(model.getCreatedAt())
+                .build();
+    }
+
+    public RestaurantApprovalResponseAvroModel orderEventPayloadToRestaurantApprovalResponseAvroModel(String sagaId, OrderEventPayload payload) {
+        return RestaurantApprovalResponseAvroModel.newBuilder()
+                .setId(UUID.randomUUID())
+                .setSagaId(UUID.fromString(sagaId))
+                .setRestaurantId(UUID.fromString(payload.getRestaurantId()))
+                .setOrderId(UUID.fromString(payload.getOrderId()))
+                .setCreatedAt(payload.getCreatedAt().toInstant())
+                .setOrderApprovalStatus(OrderApprovalStatus.valueOf(payload.getOrderApprovalStatus()))
+                .setFailureMessages(payload.getFailures())
                 .build();
     }
 }

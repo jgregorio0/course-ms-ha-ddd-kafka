@@ -28,8 +28,7 @@ public class RestaurantDomainServiceImpl implements RestaurantDomainService {
                     restaurant.getOrderApproval(),
                     restaurant.getId(),
                     failures,
-                    ZonedDateTime.now(UTC_ZONE),
-                    rejectedPublisher);
+                    ZonedDateTime.now(UTC_ZONE));
         }
         log.info("Order is approved for order [{}]", restaurant.getOrderDetail().getId().getValue());
         restaurant.initOrderApproval(OrderApprovalStatus.APPROVED);
@@ -37,7 +36,6 @@ public class RestaurantDomainServiceImpl implements RestaurantDomainService {
                 restaurant.getOrderApproval(),
                 restaurant.getId(),
                 failures,
-                ZonedDateTime.now(UTC_ZONE),
-                approvedPublisher);
+                ZonedDateTime.now(UTC_ZONE));
     }
 }

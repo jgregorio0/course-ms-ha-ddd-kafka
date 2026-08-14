@@ -47,18 +47,11 @@ public class PaymentEventKafkaPublisher implements PaymentResponseMessagePublish
                             callback,
                             payload.getOrderId(),
                             model.getClass().getName()));
-        } catch (DataAccessException e) {
-            SQLException sqlException = (SQLException) e.getRootCause();
-            if (sqlException != null && sqlException.getSQLState() != null && PSQLState.UNIQUE_VIOLATION.getState().equals(sqlException.getSQLState())) {
-                // NOTE prevent unique violation throwing an exception.
-                // Other thread has processed the message already. Kafka should not process the message again.
-                log.warn("Optimistic locking failed for order id [{}]", payload.getOrderId());
-            } else {
-                throw e;
-            }
-        } catch (PaymentNotFoundException e) {
-            // NOTE prevent payment not found throwing an exception. This message cannot be processed.
-            log.error("Payment not found for order id [{}]", payload.getOrderId());
+        } catch (Exception e) {
+            log.error("OrderOutboxMessage could not be sent to kafka for order [{}] and saga id [{}]",
+                    payload.getOrderId(),
+                    sagaId,
+                    e);
         }
     }
 }

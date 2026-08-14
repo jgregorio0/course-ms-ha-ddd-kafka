@@ -5,9 +5,11 @@ import dev.jgregorio.course.common.domain.valueobject.OrderId;
 import dev.jgregorio.course.common.domain.valueobject.OrderStatus;
 import dev.jgregorio.course.common.domain.valueobject.RestaurantId;
 import dev.jgregorio.course.restaurant.domain.application.dto.RestaurantApprovalRequest;
+import dev.jgregorio.course.restaurant.domain.application.outbox.model.OrderEventPayload;
 import dev.jgregorio.course.restaurant.domain.core.entity.OrderDetail;
 import dev.jgregorio.course.restaurant.domain.core.entity.Product;
 import dev.jgregorio.course.restaurant.domain.core.entity.Restaurant;
+import dev.jgregorio.course.restaurant.domain.core.event.OrderApprovalEvent;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
@@ -34,4 +36,13 @@ public class RestaurantDataMapper {
                 .build();
     }
 
+    public OrderEventPayload orderApprovalEventToApprovalEventPayload(OrderApprovalEvent event) {
+        return OrderEventPayload.builder()
+                .orderId(event.getOrderApproval().getOrderId().getValue().toString())
+                .restaurantId(event.getOrderApproval().getRestaurantId().getValue().toString())
+                .createdAt(event.getCreatedAt())
+                .orderApprovalStatus(event.getOrderApproval().getStatus().name())
+                .failures(event.getFailures())
+                .build();
+    }
 }
