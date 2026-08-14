@@ -31,7 +31,7 @@ public class OrderApprovalEventKafkaPublisher implements ApprovalRequestMessageP
     public void publish(OrderApprovalOutboxMessage message, BiConsumer<OrderApprovalOutboxMessage, OutboxStatus> callback) {
         OrderApprovalEventPayload payload = helper.mapPayload(message.getPayload(), OrderApprovalEventPayload.class);
         String sagaId = message.getSagaId().toString();
-        log.info("Received OrderApprovalOutboxMessage for order [{}] and saga id [{}]",
+        log.info("Sending OrderApprovalOutboxMessage for order [{}] and saga id [{}]",
                 payload.getOrderId(),
                 sagaId);
         try {

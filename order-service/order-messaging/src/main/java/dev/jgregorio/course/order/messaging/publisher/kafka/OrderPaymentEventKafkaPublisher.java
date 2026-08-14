@@ -29,7 +29,7 @@ public class OrderPaymentEventKafkaPublisher implements PaymentRequestMessagePub
     public void publish(OrderPaymentOutboxMessage message, BiConsumer<OrderPaymentOutboxMessage, OutboxStatus> callback) {
         OrderPaymentEventPayload payload = helper.mapPayload(message.getPayload(), OrderPaymentEventPayload.class);
         String sagaId = message.getSagaId().toString();
-        log.info("Received OrderPaymentOutboxMessage for order [{}] and saga id [{}]",
+        log.info("Sending OrderPaymentOutboxMessage for order [{}] and saga id [{}]",
                 payload.getOrderId(),
                 sagaId);
         try {

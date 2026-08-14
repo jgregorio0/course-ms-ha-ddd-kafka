@@ -54,7 +54,7 @@ public class PaymentRequestHelper {
                     request.getSagaId());
             return;
         }
-        log.info("Received payment complete event for order {}", request.getOrderId());
+        log.info("Received payment request for order {}", request.getOrderId());
         PaymentEvent event = initializePayment(request);
         // NOTE prevent multiple cancel payment processed for multiple threads using unique key constraint.
         // Order outbox is inserted, not updated, so optimistic locking will not affect.
