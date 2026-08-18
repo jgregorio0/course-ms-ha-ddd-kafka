@@ -5,7 +5,7 @@ import dev.jgregorio.course.common.domain.valueobject.OrderId;
 import dev.jgregorio.course.common.domain.valueobject.OrderStatus;
 import dev.jgregorio.course.common.domain.valueobject.RestaurantId;
 import dev.jgregorio.course.restaurant.domain.application.dto.RestaurantApprovalRequest;
-import dev.jgregorio.course.restaurant.domain.application.outbox.model.OrderEventPayload;
+import dev.jgregorio.course.restaurant.domain.application.outbox.model.restaurant.OrderEventPayload;
 import dev.jgregorio.course.restaurant.domain.core.entity.OrderDetail;
 import dev.jgregorio.course.restaurant.domain.core.entity.Product;
 import dev.jgregorio.course.restaurant.domain.core.entity.Restaurant;

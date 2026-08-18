@@ -38,11 +38,9 @@ spring:
 # Custom domain configuration for the Restaurant Service microservice
 restaurant-service:
   # Kafka topic name for publishing restaurant approval requests
-  restaurant-approval-request-topic-name: restaurant-approval-request
+  restaurant-approval-request-topic-name: debezium.order.restaurant_approval_outbox
   # Kafka topic name for consuming restaurant approval responses
-  restaurant-approval-response-topic-name: restaurant-approval-response
-  outbox-scheduler-fixed-rate: 10000
-  outbox-scheduler-initial-delay: 10000
+  restaurant-approval-response-topic-name: debezium.restaurant.order_outbox
 
 # Logging level configuration
 logging:

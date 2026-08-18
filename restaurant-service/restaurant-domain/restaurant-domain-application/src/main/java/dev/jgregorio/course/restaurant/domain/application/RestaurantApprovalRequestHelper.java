@@ -2,12 +2,9 @@ package dev.jgregorio.course.restaurant.domain.application;
 
 import dev.jgregorio.course.outbox.OutboxStatus;
 import dev.jgregorio.course.restaurant.domain.application.dto.RestaurantApprovalRequest;
-import dev.jgregorio.course.restaurant.domain.application.exception.RestaurantApplicationServiceException;
 import dev.jgregorio.course.restaurant.domain.application.exception.RestaurantNotFoundException;
 import dev.jgregorio.course.restaurant.domain.application.mapper.RestaurantDataMapper;
-import dev.jgregorio.course.restaurant.domain.application.outbox.model.OrderOutboxMessage;
 import dev.jgregorio.course.restaurant.domain.application.outbox.schedule.OrderOutboxHelper;
-import dev.jgregorio.course.restaurant.domain.application.port.out.message.RestaurantApprovalResponseMessagePublisher;
 import dev.jgregorio.course.restaurant.domain.application.port.out.repository.OrderApprovalRepository;
 import dev.jgregorio.course.restaurant.domain.application.port.out.repository.RestaurantRepository;
 import dev.jgregorio.course.restaurant.domain.core.RestaurantDomainService;
@@ -33,17 +30,10 @@ public class RestaurantApprovalRequestHelper {
     private final OrderApprovalRepository orderApprovalRepository;
     private final RestaurantDataMapper mapper;
     private final OrderOutboxHelper helper;
-    private final RestaurantApprovalResponseMessagePublisher publisher;
 
     @Transactional
     public void persistOrderApproval(RestaurantApprovalRequest request) {
-        // NOTE to prevent double processing take into account that
-        // persistOrderApproval is called by kafka listener that process messages in bulk.
-        // If a single message failed, the whole batch will be processed again.
-        // If a messages has been processed already, publish approval response to improve resiliency.
-        Optional<OrderOutboxMessage> messageOpt = helper.getCompletedMessage(UUID.fromString(request.getSagaId()));
-        if (messageOpt.isPresent()) {
-            publisher.publish(messageOpt.get(), helper::updateOutboxStatus);
+        if (isCompleted(request)) {
             log.info("An outbox message with saga id [{}] is already processed", request.getSagaId());
             return;
         }
@@ -54,6 +44,11 @@ public class RestaurantApprovalRequestHelper {
                 event.getOrderApproval().getStatus(),
                 OutboxStatus.STARTED,
                 UUID.fromString(request.getSagaId()));
+    }
+
+    private boolean isCompleted(RestaurantApprovalRequest request) {
+        return helper.getCompletedMessage(UUID.fromString(request.getSagaId()))
+                .isPresent();
     }
 
     private OrderApprovalEvent approveOrder(RestaurantApprovalRequest request) {

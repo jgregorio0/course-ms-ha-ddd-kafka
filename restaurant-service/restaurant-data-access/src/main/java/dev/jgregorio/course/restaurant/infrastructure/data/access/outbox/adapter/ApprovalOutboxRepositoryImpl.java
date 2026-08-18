@@ -2,7 +2,7 @@ package dev.jgregorio.course.restaurant.infrastructure.data.access.outbox.adapte
 
 
 import dev.jgregorio.course.outbox.OutboxStatus;
-import dev.jgregorio.course.restaurant.domain.application.outbox.model.OrderOutboxMessage;
+import dev.jgregorio.course.restaurant.domain.application.outbox.model.restaurant.OrderOutboxMessage;
 import dev.jgregorio.course.restaurant.domain.application.port.out.repository.ApprovalOutboxRepository;
 import dev.jgregorio.course.restaurant.infrastructure.data.access.outbox.entity.OrderOutboxEntity;
 import dev.jgregorio.course.restaurant.infrastructure.data.access.outbox.exception.OrderOutboxNotFoundException;

@@ -23,7 +23,8 @@ Course: [Microservices: Clean Architecture, DDD, SAGA, Outbox & Kafka](https://s
 
 ```shell
 cd infrastructure/kafka
-docker-compose up -d
+docker compose build debezium
+docker compose up -d
 ```
 
 Check Kafka cluster status in http://localhost:9095/.

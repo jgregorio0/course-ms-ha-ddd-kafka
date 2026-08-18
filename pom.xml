@@ -26,6 +26,7 @@
         <module>payment-service</module>
         <module>restaurant-service</module>
         <module>common/common-data-access</module>
+        <module>common/common-messaging</module>
     </modules>
 
     <properties>
@@ -50,6 +51,11 @@
             <dependency>
                 <groupId>dev.jgregorio.course</groupId>
                 <artifactId>common-data-access</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>dev.jgregorio.course</groupId>
+                <artifactId>common-messaging</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

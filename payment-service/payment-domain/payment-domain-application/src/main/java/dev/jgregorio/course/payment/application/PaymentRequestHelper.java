@@ -7,9 +7,7 @@ import dev.jgregorio.course.payment.PaymentDomainService;
 import dev.jgregorio.course.payment.application.dto.PaymentRequest;
 import dev.jgregorio.course.payment.application.exception.PaymentApplicationServiceException;
 import dev.jgregorio.course.payment.application.mapper.PaymentDataMapper;
-import dev.jgregorio.course.payment.application.outbox.model.OrderOutboxMessage;
 import dev.jgregorio.course.payment.application.outbox.scheduler.payment.OrderOutboxHelper;
-import dev.jgregorio.course.payment.application.ports.out.message.publisher.PaymentResponseMessagePublisher;
 import dev.jgregorio.course.payment.application.ports.out.repository.CreditEntryRepository;
 import dev.jgregorio.course.payment.application.ports.out.repository.CreditHistoryRepository;
 import dev.jgregorio.course.payment.application.ports.out.repository.PaymentRepository;
@@ -39,16 +37,10 @@ public class PaymentRequestHelper {
     private final CreditEntryRepository creditEntryRepository;
     private final CreditHistoryRepository creditHistoryRepository;
     private final OrderOutboxHelper outboxHelper;
-    private final PaymentResponseMessagePublisher publisher;
 
     @Transactional
     public void persistPayment(PaymentRequest request) {
-        // NOTE prevent multiple payment request for an already completed order.
-        // In this case, publish payment response again to improve resiliency.
-        Optional<OrderOutboxMessage> messageOpt = outboxHelper
-                .getCompletedMessage(UUID.fromString(request.getSagaId()), PaymentStatus.COMPLETED);
-        if (messageOpt.isPresent()) {
-            publisher.publish(messageOpt.get(), outboxHelper::updateOutboxStatus);
+        if (isCompleted(request)) {
             log.info("An outbox message for order [{}] and saga id [{}] is already completed",
                     request.getOrderId(),
                     request.getSagaId());
@@ -63,6 +55,12 @@ public class PaymentRequestHelper {
                 event.getPayment().getStatus(),
                 OutboxStatus.STARTED,
                 UUID.fromString(request.getSagaId()));
+    }
+
+    private boolean isCompleted(PaymentRequest request) {
+        return outboxHelper
+                .getCompletedMessage(UUID.fromString(request.getSagaId()), PaymentStatus.COMPLETED)
+                .isPresent();
     }
 
     private PaymentEvent initializePayment(PaymentRequest request) {
@@ -107,11 +105,7 @@ public class PaymentRequestHelper {
     @Transactional
     public void persistCancelPayment(PaymentRequest request) {
         // NOTE prevent multiple cancel payment request for an already canceled order.
-        // In this case, publish cancel response again to improve resiliency.
-        Optional<OrderOutboxMessage> messageOpt = outboxHelper
-                .getCompletedMessage(UUID.fromString(request.getSagaId()), PaymentStatus.CANCELLED);
-        if (messageOpt.isPresent()) {
-            publisher.publish(messageOpt.get(), outboxHelper::updateOutboxStatus);
+        if (isCanceled(request)) {
             log.info("An outbox message for order [{}] and saga id [{}] is already canceled",
                     request.getOrderId(),
                     request.getSagaId());
@@ -126,6 +120,12 @@ public class PaymentRequestHelper {
                 event.getPayment().getStatus(),
                 OutboxStatus.STARTED,
                 UUID.fromString(request.getSagaId()));
+    }
+
+    private boolean isCanceled(PaymentRequest request) {
+        return outboxHelper
+                .getCompletedMessage(UUID.fromString(request.getSagaId()), PaymentStatus.CANCELLED)
+                .isPresent();
     }
 
     private PaymentEvent cancelPayment(PaymentRequest request) {

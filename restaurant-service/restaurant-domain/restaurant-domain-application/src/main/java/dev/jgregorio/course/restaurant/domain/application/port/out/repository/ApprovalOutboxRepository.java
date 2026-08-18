@@ -1,7 +1,7 @@
 package dev.jgregorio.course.restaurant.domain.application.port.out.repository;
 
 import dev.jgregorio.course.outbox.OutboxStatus;
-import dev.jgregorio.course.restaurant.domain.application.outbox.model.OrderOutboxMessage;
+import dev.jgregorio.course.restaurant.domain.application.outbox.model.restaurant.OrderOutboxMessage;
 
 import java.util.List;
 import java.util.Optional;

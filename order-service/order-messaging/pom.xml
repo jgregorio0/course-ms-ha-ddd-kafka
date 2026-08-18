@@ -18,6 +18,10 @@
     <dependencies>
         <dependency>
             <groupId>dev.jgregorio.course</groupId>
+            <artifactId>common-messaging</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.jgregorio.course</groupId>
             <artifactId>order-domain-application</artifactId>
         </dependency>
         <dependency>

@@ -51,13 +51,13 @@ spring:
 # Custom domain configuration for the Order Service microservice
 order-service:
   # Kafka topic name for publishing payment request events
-  payment-request-topic-name: payment-request
+  payment-request-topic-name: debezium.order.payment_outbox
   # Kafka topic name for consuming payment response events
-  payment-response-topic-name: payment-response
+  payment-response-topic-name: debezium.payment.order_outbox
   # Kafka topic name for publishing restaurant approval requests
-  restaurant-approval-request-topic-name: restaurant-approval-request
+  restaurant-approval-request-topic-name: debezium.order.restaurant_approval_outbox
   # Kafka topic name for consuming restaurant approval responses
-  restaurant-approval-response-topic-name: restaurant-approval-response
+  restaurant-approval-response-topic-name: debezium.restaurant.order_outbox
   customer-topic-name: customer
   ai:
     #    provider: anthropic
@@ -66,8 +66,6 @@ order-service:
       max-attempts: 3 # maximum number of attempts to request AI
       prompt-template: classpath:/templates/order-interpreter-prompt.st
       system-prompt-template: classpath:/templates/order-interpreter-system-prompt.st
-  outbox-scheduler-fixed-rate: 10000
-  outbox-scheduler-initial-delay: 10000
 
 # Logging level configuration
 logging:

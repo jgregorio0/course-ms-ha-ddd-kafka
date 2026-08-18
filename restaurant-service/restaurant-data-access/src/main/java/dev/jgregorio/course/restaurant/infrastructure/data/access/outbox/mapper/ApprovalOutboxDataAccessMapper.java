@@ -1,6 +1,6 @@
 package dev.jgregorio.course.restaurant.infrastructure.data.access.outbox.mapper;
 
-import dev.jgregorio.course.restaurant.domain.application.outbox.model.OrderOutboxMessage;
+import dev.jgregorio.course.restaurant.domain.application.outbox.model.restaurant.OrderOutboxMessage;
 import dev.jgregorio.course.restaurant.infrastructure.data.access.outbox.entity.OrderOutboxEntity;
 import org.springframework.stereotype.Component;
 

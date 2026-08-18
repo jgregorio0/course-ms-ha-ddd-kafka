@@ -2,7 +2,7 @@ package dev.jgregorio.course.restaurant.domain.application.outbox.schedule;
 
 import dev.jgregorio.course.outbox.OutboxScheduler;
 import dev.jgregorio.course.outbox.OutboxStatus;
-import dev.jgregorio.course.restaurant.domain.application.outbox.model.OrderOutboxMessage;
+import dev.jgregorio.course.restaurant.domain.application.outbox.model.restaurant.OrderOutboxMessage;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;

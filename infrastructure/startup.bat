@@ -7,6 +7,7 @@ rem ===================================================================
 echo Composing kafka and postgres...
 
 rem Start Docker containers in detached mode using multiple compose files
+docker compose build debezium
 docker compose -f kafka/docker-compose.yml -f postgres/docker-compose.yml up -d
 
 echo.

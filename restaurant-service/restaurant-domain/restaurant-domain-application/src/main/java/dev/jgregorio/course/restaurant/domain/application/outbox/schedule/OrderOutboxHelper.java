@@ -2,8 +2,8 @@ package dev.jgregorio.course.restaurant.domain.application.outbox.schedule;
 
 import dev.jgregorio.course.common.domain.valueobject.OrderApprovalStatus;
 import dev.jgregorio.course.outbox.OutboxStatus;
-import dev.jgregorio.course.restaurant.domain.application.outbox.model.OrderEventPayload;
-import dev.jgregorio.course.restaurant.domain.application.outbox.model.OrderOutboxMessage;
+import dev.jgregorio.course.restaurant.domain.application.outbox.model.restaurant.OrderEventPayload;
+import dev.jgregorio.course.restaurant.domain.application.outbox.model.restaurant.OrderOutboxMessage;
 import dev.jgregorio.course.restaurant.domain.application.port.out.repository.ApprovalOutboxRepository;
 import dev.jgregorio.course.restaurant.domain.core.exception.RestaurantDomainException;
 import lombok.AllArgsConstructor;
