@@ -19,49 +19,83 @@ Course: [Microservices: Clean Architecture, DDD, SAGA, Outbox & Kafka](https://s
 
 # Startup
 
-1. Kafka
+## Kafka
 
-    ```shell
-    cd infrastructure/kafka
-    docker compose up -d
-    ```
+```shell
+cd infrastructure/kafka
+docker-compose up -d
+```
 
-   Check Kafka cluster status in http://localhost:9095/.
+Check Kafka cluster status in http://localhost:9095/.
 
-2. Postgres
+## Postgres
 
-    ```shell
-    cd infrastructure/postgres
-    docker compose up -d
-    ```
+```shell
+cd infrastructure/postgres
+docker compose up -d
+```
 
-   Access pgadmin in http://localhost:5433/ using user `admin@admin.com` and password `admin`.
+Access pgadmin in http://localhost:5433/ using user `admin@admin.com` and password `admin`.
 
-3. Services
+## Debezium connector for Postgres
 
-    * Order service
-      ```shell
-      cd order-service/order-container
-      mvn spring-boot:run
-      ```
-    * Payment service
-      ```shell
-      cd payment-service/payment-container
-      mvn spring-boot:run
-      ```
-      ```
-    * Restaurant service
-      ```shell
-      cd restaurant-service/restaurant-container
-      mvn spring-boot:run
-      ```
-    * Customer service
-      ```shell
-      cd customer-service
-      mvn spring-boot:run
-      ```
+Create Debezium connector for Postgres and Kafka
 
-# Send order flow
+```shell
+cd infrastructure/kafka/debezium
+
+curl -i -X POST -H "Content-Type: application/json" ^
+--data @order_payment_outbox_connector.json ^
+http://localhost:8083/connectors
+
+curl -i -X POST -H "Content-Type: application/json" ^
+--data @order_restaurant_approval_outbox_connector.json ^
+http://localhost:8083/connectors
+
+curl -i -X POST -H "Content-Type: application/json" ^
+--data @payment_order_outbox_connector.json ^
+http://localhost:8083/connectors
+
+curl -i -X POST -H "Content-Type: application/json" ^
+--data @restaurant_order_outbox_connector.json ^
+http://localhost:8083/connectors
+
+curl -i -X GET -H "Content-Type: application/json" ^
+http://localhost:8083/connectors
+
+```
+
+## Services
+
+### Order service
+
+```shell
+cd order-service/order-container
+mvn spring-boot:run
+```
+
+### Payment service
+
+```shell
+cd payment-service/payment-container
+mvn spring-boot:run
+```
+
+### Restaurant service
+
+```shell
+cd restaurant-service/restaurant-container
+mvn spring-boot:run
+```
+
+### Customer service
+
+```shell
+cd customer-service
+mvn spring-boot:run
+```
+
+## Send order flow
 
 1. Create customers
    [post_customer.md](customer-service/customer-application/src/test/resources/post_customer.md)

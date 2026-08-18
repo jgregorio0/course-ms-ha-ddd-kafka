@@ -1,0 +1,19 @@
+{
+  "name": "restaurant-order-outbox-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+    "database.hostname": "postgres_db",
+    "database.port": "5432",
+    "database.user": "postgres",
+    "database.password": "postgres",
+    "database.dbname": "postgres",
+    "database.server.name": "db-server-1",
+    "topic.prefix": "debezium",
+    "table.include.list": "restaurant.order_outbox",
+    "slot.name": "restaurant_order_outbox",
+    "publication.name": "pub_restaurant_order_outbox",
+    "plugin.name": "pgoutput",
+    "auto.create.topics.enable": false
+  }
+}

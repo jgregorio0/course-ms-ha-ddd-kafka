@@ -74,6 +74,7 @@ logging:
   level:
     # Sets the logging level to DEBUG for the specified application root package
     dev.jgregorio.course: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
     org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor: DEBUG
 
 # General reusable configuration for the Kafka cluster connection

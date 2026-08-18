@@ -16,10 +16,8 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
       KAFKA_CLUSTER_ID: 'MkU3OEVBNTcwNTJENDM2Qk'
       KAFKA_LOG_DIRS: '/var/lib/kafka/data'
-#    volumes:
-#      - ./volume-kafka1:/var/lib/kafka/data
     networks:
-      - kafka-net
+      - course-net
 
   kafka2:
     image: apache/kafka:4.3.1
@@ -38,10 +36,8 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
       KAFKA_CLUSTER_ID: 'MkU3OEVBNTcwNTJENDM2Qk'
       KAFKA_LOG_DIRS: '/var/lib/kafka/data'
-#    volumes:
-#      - ./volume-kafka2:/var/lib/kafka/data
     networks:
-      - kafka-net
+      - course-net
 
   kafka3:
     image: apache/kafka:4.3.1
@@ -60,10 +56,8 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
       KAFKA_CLUSTER_ID: 'MkU3OEVBNTcwNTJENDM2Qk'
       KAFKA_LOG_DIRS: '/var/lib/kafka/data'
-#    volumes:
-#      - ./volume-kafka3:/var/lib/kafka/data
     networks:
-      - kafka-net
+      - course-net
 
   init-kafka:
     image: apache/kafka:4.3.1
@@ -72,7 +66,7 @@ services:
       - kafka2
       - kafka3
     networks:
-      - kafka-net
+      - course-net
     entrypoint: [ '/bin/sh', '-c' ]
     command: |
       "
@@ -89,6 +83,11 @@ services:
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --delete --if-exists --topic restaurant-approval-request
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --delete --if-exists --topic restaurant-approval-response
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --delete --if-exists --topic customer
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --delete --if-exists --topic debezium.order.payment_outbox
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --delete --if-exists --topic debezium.order.restaurant_approval_outbox
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --delete --if-exists --topic debezium.payment.order_outbox
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --delete --if-exists --topic debezium.restaurant.order_outbox
+      
       
       echo 'Creating Kafka topics with replication factor 3...'
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --create --if-not-exists --topic payment-request --partitions 3 --replication-factor 3
@@ -96,6 +95,10 @@ services:
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --create --if-not-exists --topic restaurant-approval-request --partitions 3 --replication-factor 3
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --create --if-not-exists --topic restaurant-approval-response --partitions 3 --replication-factor 3
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --create --if-not-exists --topic customer --partitions 3 --replication-factor 3
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --create --if-not-exists --topic debezium.order.payment_outbox --partitions 3 --replication-factor 3
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --create --if-not-exists --topic debezium.order.restaurant_approval_outbox --partitions 3 --replication-factor 3
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --create --if-not-exists --topic debezium.payment.order_outbox --partitions 3 --replication-factor 3
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:29092 --create --if-not-exists --topic debezium.restaurant.order_outbox --partitions 3 --replication-factor 3
       
       echo '--------------------------------------------------'
       echo 'Successfully created topics in 3-node cluster:'
@@ -117,7 +120,30 @@ services:
       - kafka2
       - kafka3
     networks:
-      - kafka-net
+      - course-net
+
+  debezium:
+    image: quay.io/debezium/connect:3.0
+    container_name: debezium
+    ports:
+      - "8083:8083"
+    environment:
+      BOOTSTRAP_SERVERS: kafka1:29092,kafka2:29092,kafka3:29092
+      GROUP_ID: 1
+      CONFIG_STORAGE_TOPIC: my_connect_configs
+      OFFSET_STORAGE_TOPIC: my_connect_offsets
+      STATUS_STORAGE_TOPIC: my_connect_statuses
+      KEY_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      VALUE_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      ENABLE_KEY_CONVERTER_SCHEMAS: "false"
+      ENABLE_VALUE_CONVERTER_SCHEMAS: "false"
+    depends_on:
+      - kafka1
+      - kafka2
+      - kafka3
+      - schema-registry
+    networks:
+      - course-net
 
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
@@ -128,15 +154,19 @@ services:
       KAFKA_CLUSTERS_0_NAME: "local-kraft-cluster"
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: "kafka1:29092,kafka2:29092,kafka3:29092"
       KAFKA_CLUSTERS_0_SCHEMAREGISTRY: "http://schema-registry:8081"
+      KAFKA_CLUSTERS_0_KAFKACONNECT_0_NAME: "debezium"
+      KAFKA_CLUSTERS_0_KAFKACONNECT_0_ADDRESS: "http://debezium:8083"
       DYNAMIC_CONFIG_ENABLED: "true"
     depends_on:
       - kafka1
       - kafka2
       - kafka3
       - schema-registry
+      - debezium
     networks:
-      - kafka-net
+      - course-net
 
 networks:
-  kafka-net:
+  course-net:
+    name: course-net
     driver: bridge
