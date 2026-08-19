@@ -9,6 +9,7 @@ import dev.jgregorio.course.order.service.domain.core.domain.exception.OrderDoma
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 @Slf4j
@@ -21,6 +22,7 @@ public class CustomerMessageListenerImpl implements CustomerMessageListener {
     private final OrderDataMapper mapper;
 
     @Override
+    @Transactional
     public void customerCreated(CustomerModel customerModel) {
         Customer saved = repository.save(mapper.toCustomer(customerModel));
         if (saved == null) {
