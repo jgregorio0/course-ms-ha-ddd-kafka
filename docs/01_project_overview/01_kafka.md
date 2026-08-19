@@ -15,7 +15,7 @@ It uses a publish-subscribe model where
 # PROS
 
 - Decoupling Systems: Service are independent, they communicate through Kafka.
-- Real-Time Responsiveness: Instant reaction to user actions .
+- Real-Time Responsiveness: Instant reaction to user actions.
 - Horizontal Scalability: Kafka scales horizontally, preventing major rewrites down the road.
 - Data Replayability: Kafka stores historical event data so we can re-run and rebuild our metrics without losing
   customer history.
