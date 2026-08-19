@@ -1,8 +1,3 @@
-# Embedded HTTP server configuration (Tomcat by default)
-server:
-  # Port on which the application listens for HTTP requests
-  port: 8183
-
 spring:
   application:
     # Unique application name within the Spring ecosystem (used for logging, tracing, and Service Discovery)
@@ -29,7 +24,7 @@ spring:
       platform: postgres
       # Location of the SQL script used to create or initialize the database schema
       # Execution mode for initialization scripts ('always' runs scripts on every application startup)
-      mode: always
+      mode: ${spring.sql.init.mode:always}
       # Location of the SQL script used to create or initialize the database schema
       schema-locations: classpath:init-schema.sql
       # Location of the SQL script used to populate the database with initial data
@@ -100,7 +95,7 @@ kafka-consumer-config:
   # Determines whether the Kafka listener container starts automatically on application launch
   auto-startup: true
   # Number of concurrent consumer threads processing partitions in parallel
-  concurrency-level: 3
+  concurrency-level: ${kafka-consumer-config.concurrency-level:3}
   # Session timeout in milliseconds to detect consumer crashes within the group
   session-timeout-ms: 10000
   # Maximum interval between poll calls before the consumer is considered dead

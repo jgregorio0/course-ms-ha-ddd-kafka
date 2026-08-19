@@ -1,0 +1,3 @@
+300 orders -> 46 seconds
+1500 orders -> 176 seconds
+3000 orders -> 558 seconds
