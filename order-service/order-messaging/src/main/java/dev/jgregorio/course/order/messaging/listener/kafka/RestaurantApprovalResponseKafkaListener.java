@@ -1,7 +1,7 @@
 package dev.jgregorio.course.order.messaging.listener.kafka;
 
-import debezium.order.restaurant_approval_outbox.Envelope;
-import debezium.order.restaurant_approval_outbox.Value;
+import debezium.restaurant.order_outbox.Envelope;
+import debezium.restaurant.order_outbox.Value;
 import dev.jgregorio.course.common.messaging.DebeziumOp;
 import dev.jgregorio.course.kafka.consumer.service.KafkaConsumer;
 import dev.jgregorio.course.kafka.order.avro.model.OrderApprovalStatus;

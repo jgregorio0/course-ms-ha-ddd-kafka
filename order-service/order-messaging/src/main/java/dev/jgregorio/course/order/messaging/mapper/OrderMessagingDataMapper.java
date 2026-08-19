@@ -55,7 +55,7 @@ public class OrderMessagingDataMapper {
     }
 
     public RestaurantApprovalResponse toApprovalResponse(
-            debezium.order.restaurant_approval_outbox.Value after, RestaurantOrderEventPayload payload) {
+            debezium.restaurant.order_outbox.Value after, RestaurantOrderEventPayload payload) {
         return RestaurantApprovalResponse.builder()
                 .id(after.getId())
                 .sagaId(after.getSagaId())
