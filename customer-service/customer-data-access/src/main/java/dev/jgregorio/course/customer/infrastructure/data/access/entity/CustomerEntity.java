@@ -14,9 +14,11 @@ import java.util.UUID;
 @AllArgsConstructor
 @Table(name = "customers")
 @Entity
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class CustomerEntity {
 
     @Id
+    @EqualsAndHashCode.Include
     private UUID id;
     private String username;
     private String firstName;

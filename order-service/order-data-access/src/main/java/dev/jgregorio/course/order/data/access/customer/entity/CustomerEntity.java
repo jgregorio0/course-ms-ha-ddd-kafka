@@ -7,7 +7,7 @@ import lombok.*;
 
 import java.util.UUID;
 
-@Table(name = "customers", schema = "customer")
+@Table(name = "customers")
 @Entity
 @Builder
 @AllArgsConstructor
