@@ -1,42 +1,25 @@
 package dev.jgregorio.course.payment.infrastructure.messaging.mapper;
 
+import debezium.order.payment_outbox.Value;
 import dev.jgregorio.course.common.domain.valueobject.PaymentOrderStatus;
-import dev.jgregorio.course.kafka.order.avro.model.PaymentRequestAvroModel;
-import dev.jgregorio.course.kafka.order.avro.model.PaymentResponseAvroModel;
-import dev.jgregorio.course.kafka.order.avro.model.PaymentStatus;
 import dev.jgregorio.course.payment.application.dto.PaymentRequest;
-import dev.jgregorio.course.payment.application.outbox.model.OrderEventPayload;
+import dev.jgregorio.course.payment.application.outbox.model.OrderPaymentEventPayload;
 import org.springframework.stereotype.Component;
 
-import java.util.UUID;
+import java.time.Instant;
 
 @Component
 public class PaymentMessagingDataMapper {
 
-    public PaymentRequest paymentRequestAvroModelToPaymentRequest(PaymentRequestAvroModel paymentRequestAvroModel) {
+    public PaymentRequest toPaymentRequest(Value after, OrderPaymentEventPayload payload) {
         return PaymentRequest.builder()
-                .id(paymentRequestAvroModel.getId().toString())
-                .sagaId(paymentRequestAvroModel.getSagaId().toString())
-                .customerId(paymentRequestAvroModel.getCustomerId().toString())
-                .orderId(paymentRequestAvroModel.getOrderId().toString())
-                .price(paymentRequestAvroModel.getPrice())
-                .createdAt(paymentRequestAvroModel.getCreatedAt())
-                .status(PaymentOrderStatus.valueOf(paymentRequestAvroModel.getPaymentOrderStatus().name()))
-                .build();
-    }
-
-    public PaymentResponseAvroModel orderEventPayloadToPaymentResponseAvroModel(String sagaId,
-                                                                                OrderEventPayload orderEventPayload) {
-        return PaymentResponseAvroModel.newBuilder()
-                .setId(UUID.randomUUID())
-                .setSagaId(UUID.fromString(sagaId))
-                .setPaymentId(UUID.fromString(orderEventPayload.getPaymentId()))
-                .setCustomerId(UUID.fromString(orderEventPayload.getCustomerId()))
-                .setOrderId(UUID.fromString(orderEventPayload.getOrderId()))
-                .setPrice(orderEventPayload.getPrice())
-                .setCreatedAt(orderEventPayload.getCreatedAt().toInstant())
-                .setPaymentStatus(PaymentStatus.valueOf(orderEventPayload.getPaymentStatus()))
-                .setFailureMessages(orderEventPayload.getFailures())
+                .id(after.getId())
+                .sagaId(after.getSagaId())
+                .customerId(payload.getCustomerId())
+                .orderId(payload.getOrderId())
+                .price(payload.getPrice())
+                .createdAt(Instant.parse(after.getCreatedAt()))
+                .status(PaymentOrderStatus.valueOf(payload.getPaymentOrderStatus()))
                 .build();
     }
 }

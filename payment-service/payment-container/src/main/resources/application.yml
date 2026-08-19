@@ -37,11 +37,9 @@ spring:
 # Custom domain configuration
 payment-service:
   # Kafka topic name for publishing payment request events
-  payment-request-topic-name: payment-request
+  payment-request-topic-name: debezium.order.payment_outbox
   # Kafka topic name for consuming payment response events
-  payment-response-topic-name: payment-response
-  outbox-scheduler-fixed-rate: 10000
-  outbox-scheduler-initial-delay: 10000
+  payment-response-topic-name: debezium.payment.order_outbox
 
 # Logging level configuration
 logging:
@@ -97,7 +95,7 @@ kafka-consumer-config:
   # Enables reading generated Avro classes instead of GenericRecord objects
   specific-avro-reader: "true"
   # Enables batch message processing (receives List<ConsumerRecord> instead of single records)
-  batch-listener: true
+  batch-listener: false
   # Determines whether the Kafka listener container starts automatically on application launch
   auto-startup: true
   # Number of concurrent consumer threads processing partitions in parallel
