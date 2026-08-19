@@ -12,12 +12,14 @@ public class CreditEntry extends AggregateRoot<CreditEntryId> {
 
     private final CustomerId customerId;
     private final Money totalCreditAmount;
+    private Integer version;
 
     @Builder
-    public CreditEntry(CreditEntryId creditEntryId, CustomerId customerId, Money totalCreditAmount) {
+    public CreditEntry(CreditEntryId creditEntryId, CustomerId customerId, Money totalCreditAmount, Integer version) {
         super.setId(creditEntryId);
         this.customerId = customerId;
         this.totalCreditAmount = totalCreditAmount;
+        this.version = version;
     }
 
     public void addCreditAmount(Money amount) {
@@ -26,6 +28,10 @@ public class CreditEntry extends AggregateRoot<CreditEntryId> {
 
     public void subtractCreditAmount(Money amount) {
         totalCreditAmount.substruct(amount);
+    }
+
+    public void setVersion(Integer version) {
+        this.version = version;
     }
 }
 

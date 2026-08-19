@@ -20,6 +20,7 @@ CREATE TABLE "payment".payments
     price       numeric(10, 2)           NOT NULL,
     created_at  TIMESTAMP WITH TIME ZONE NOT NULL,
     status      payment_status           NOT NULL,
+    version     integer                  NOT NULL,
     CONSTRAINT payments_pkey PRIMARY KEY (id)
 );
 

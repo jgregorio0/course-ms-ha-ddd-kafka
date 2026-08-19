@@ -6,6 +6,7 @@ import dev.jgregorio.course.common.messaging.DebeziumOp;
 import dev.jgregorio.course.kafka.consumer.service.KafkaSingleConsumer;
 import dev.jgregorio.course.kafka.order.avro.model.PaymentOrderStatus;
 import dev.jgregorio.course.kafka.producer.KafkaMessageHelper;
+import dev.jgregorio.course.payment.application.exception.PaymentApplicationServiceException;
 import dev.jgregorio.course.payment.application.outbox.model.OrderPaymentEventPayload;
 import dev.jgregorio.course.payment.application.ports.in.message.listener.PaymentRequestMessageListener;
 import dev.jgregorio.course.payment.exception.PaymentNotFoundException;
@@ -67,6 +68,9 @@ public class PaymentRequestKafkaListener implements KafkaSingleConsumer<Envelope
             } catch (PaymentNotFoundException e) {
                 // NOTE prevent payment not found throwing an exception. This message cannot be processed.
                 log.error("Payment not found for order id [{}]", payload.getOrderId());
+            } catch (Exception e) {
+                String errorMessage = String.format("Unexpected error while processing payment for order [%s]", payload.getOrderId());
+                throw new PaymentApplicationServiceException(errorMessage, e);
             }
         }
     }

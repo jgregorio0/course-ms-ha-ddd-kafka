@@ -39,22 +39,15 @@ public class PaymentRequestHelper {
     private final OrderOutboxHelper outboxHelper;
 
     @Transactional
-    public void persistPayment(PaymentRequest request) {
+    public boolean persistCompletePayment(PaymentRequest request) {
         if (isCompleted(request)) {
             log.info("An outbox message for order [{}] and saga id [{}] is already completed",
                     request.getOrderId(),
                     request.getSagaId());
-            return;
+            return true;
         }
         log.info("Received payment request for order {}", request.getOrderId());
-        PaymentEvent event = initializePayment(request);
-        // NOTE prevent multiple cancel payment processed for multiple threads using unique key constraint.
-        // Order outbox is inserted, not updated, so optimistic locking will not affect.
-        outboxHelper.save(
-                mapper.paymentEventToOrderEventPayload(event),
-                event.getPayment().getStatus(),
-                OutboxStatus.STARTED,
-                UUID.fromString(request.getSagaId()));
+        return initializePayment(request);
     }
 
     private boolean isCompleted(PaymentRequest request) {
@@ -63,17 +56,38 @@ public class PaymentRequestHelper {
                 .isPresent();
     }
 
-    private PaymentEvent initializePayment(PaymentRequest request) {
+    private boolean initializePayment(PaymentRequest request) {
         Payment payment = mapper.paymentRequestModelToPayment(request);
         CreditEntry creditEntry = getCreditEntry(payment.getCustomerId());
         List<CreditHistory> creditHistories = getCreditHistories(payment.getCustomerId());
-        ArrayList<String> failures = new ArrayList<>();
+        List<String> failures = new ArrayList<>();
         PaymentEvent event = service.initialize(payment, creditEntry, creditHistories, failures);
-        persist(payment, creditEntry, creditHistories, failures);
-        return event;
+        return persistIfSucceed(request, failures, creditEntry, payment, creditHistories, event);
     }
 
-    private void persist(Payment payment, CreditEntry creditEntry, List<CreditHistory> creditHistories, ArrayList<String> failures) {
+    private boolean persistIfSucceed(PaymentRequest request, List<String> failures, CreditEntry creditEntry, Payment payment, List<CreditHistory> creditHistories, PaymentEvent event) {
+        boolean isSucceeded = true;
+        if (!failures.isEmpty()) {
+            Integer version = creditEntry.getVersion();
+            creditEntryRepository.detach(creditEntry);
+            creditEntry = getCreditEntry(payment.getCustomerId());
+            isSucceeded = creditEntry.getVersion() == version;
+        }
+
+        if (isSucceeded) {
+            persist(payment, creditEntry, creditHistories, failures);
+            // NOTE prevent multiple cancel payment processed for multiple threads using unique key constraint.
+            outboxHelper.save(
+                    mapper.paymentEventToOrderEventPayload(event),
+                    event.getPayment().getStatus(),
+                    OutboxStatus.STARTED,
+                    UUID.fromString(request.getSagaId()));
+        }
+
+        return isSucceeded;
+    }
+
+    private void persist(Payment payment, CreditEntry creditEntry, List<CreditHistory> creditHistories, List<String> failures) {
         paymentRepository.save(payment);
         if (failures.isEmpty()) {
             creditEntryRepository.save(creditEntry);
@@ -103,23 +117,16 @@ public class PaymentRequestHelper {
 
 
     @Transactional
-    public void persistCancelPayment(PaymentRequest request) {
+    public boolean persistCancelPayment(PaymentRequest request) {
         // NOTE prevent multiple cancel payment request for an already canceled order.
         if (isCanceled(request)) {
             log.info("An outbox message for order [{}] and saga id [{}] is already canceled",
                     request.getOrderId(),
                     request.getSagaId());
-            return;
+            return true;
         }
         log.info("Received cancel payment event for order {}", request.getOrderId());
-        PaymentEvent event = cancelPayment(request);
-        // NOTE prevent multiple cancel payment processed for multiple threads using unique key constraint.
-        // Order outbox is inserted, not updated, so optimistic locking will not affect.
-        outboxHelper.save(
-                mapper.paymentEventToOrderEventPayload(event),
-                event.getPayment().getStatus(),
-                OutboxStatus.STARTED,
-                UUID.fromString(request.getSagaId()));
+        return cancelPayment(request);
     }
 
     private boolean isCanceled(PaymentRequest request) {
@@ -128,7 +135,7 @@ public class PaymentRequestHelper {
                 .isPresent();
     }
 
-    private PaymentEvent cancelPayment(PaymentRequest request) {
+    private boolean cancelPayment(PaymentRequest request) {
         Optional<Payment> paymentOpt = paymentRepository.findByOrderId(UUID.fromString(request.getOrderId()));
         if (paymentOpt.isEmpty()) {
             String message = String.format("Payment not found for order [%s]", request.getOrderId());
@@ -138,10 +145,9 @@ public class PaymentRequestHelper {
         Payment payment = paymentOpt.get();
         CreditEntry creditEntry = getCreditEntry(payment.getCustomerId());
         List<CreditHistory> creditHistories = getCreditHistories(payment.getCustomerId());
-        ArrayList<String> failures = new ArrayList<>();
+        List<String> failures = new ArrayList<>();
         PaymentEvent event = service.cancel(payment, creditEntry, creditHistories, failures);
-        persist(payment, creditEntry, creditHistories, failures);
-        return event;
+        return persistIfSucceed(request, failures, creditEntry, payment, creditHistories, event);
     }
 
 }
