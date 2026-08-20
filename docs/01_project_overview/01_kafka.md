@@ -8,9 +8,10 @@ Apache Kafka is a distributed event-streaming platform designed to handle large-
 
 It uses a publish-subscribe model where
 
-1. producers write to topics
-2. topics are split into partitions
-3. partitions are distributed across brokers in a Kafka cluster.
+1. Producers send messages to Topics.
+2. Brokers store incoming messages sequentially in log files on disk within their assigned partition.
+3. Consumers subscribe to Topics and pull data from specific partitions.
+4. Consumers track their progress by committing their current Offset back to Kafka.
 
 # PROS
 
@@ -36,7 +37,7 @@ It uses a publish-subscribe model where
 - High Throughput: Designed to process millions of messages per second with very low latency.
 - Distributed Architecture: Runs as a cluster of machines (brokers) that scale seamlessly.
 
-# Architecture
+# Definitions
 
 - Cluster: Multiple Kafka brokers.
 - Brokers: Individual servers that form a Kafka cluster. They handle message storage, retrieval, and replication.
