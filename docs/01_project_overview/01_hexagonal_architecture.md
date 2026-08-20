@@ -1,6 +1,17 @@
 # Hexagonal architecture
 
-Isolate the core domain.
+Isolate the business logic in core domain.
+
+## Pros
+
+- Domain Isolation: High testability and maintainability
+- Framework Independence
+- Parallel Development: diff teams can work on core and external adapters simultaneously
+
+## Cons
+
+- Increased Complexity: Introduces many interfaces, mapping layers, and files.
+- Data Mapping Duplication
 
 ## Ports (Interfaces)
 
@@ -35,7 +46,7 @@ ports.
       Ports**.
     - Examples:
         - A FastAPI / Express.js controller that receives HTTP POST requests and invokes `OrderService.create_order()`.
-        - A CLI tool that calls the business  logic service.
+        - A CLI tool that calls the business logic service.
 
 2. **Secondary (Outbound / Driven) Adapters:**
 

@@ -1,10 +1,10 @@
 # SAGA Pattern
 
 The SAGA Pattern is an architectural pattern.
-Used in distributed systems when a single business process spans across
-multiple services, each with its own isolated database.
-It solves the problem of maintaining data consistency across
-multiple databases in a microservices architecture without using traditional distributed transactions.
+Used in distributed systems when a single business process spans across multiple services, each with its own isolated
+database.
+It solves the problem of maintaining data consistency across multiple databases in a microservices architecture without
+using traditional distributed transactions.
 
 1. Define Services: Create mock services (OrderService, PaymentService, InventoryService) that perform actions and
    provide compensating (rollback) methods.

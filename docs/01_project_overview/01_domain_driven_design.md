@@ -2,16 +2,16 @@
 
 Domain-Driven Design (DDD) is a methodology that focuses on aligning software design with the business domain model.
 
-CONS:
-
-- Upfront technical investment.
-- Increase complexity.
-
-PROS:
+## Pros
 
 - Ubiquitous Language: Eliminates the risk of features being built incorrectly due to misinterpretation.
 - Core business isolated: Value delivered increase due to easy and safe updates.
 - Modular Bounded Contexts: Teams can work on their respective domains independently.
+
+## Cons
+
+- Upfront technical investment.
+- Increase complexity.
 
 # Strategic
 
@@ -47,4 +47,5 @@ PROS:
     - Cannot be reached from outside.
 7. Application Services:
     - Orchestrate what sits outside the domain core (acting as Primary Ports).
-    - Handle application workflow, validations, mappings, transactions, and security without containing core business logic.
+    - Handle application workflow, validations, mappings, transactions, and security without containing core business
+      logic.
