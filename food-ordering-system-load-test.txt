@@ -1,3 +1,9 @@
+Persismistic Locking
 300 orders -> 46 seconds
 1500 orders -> 176 seconds
 3000 orders -> 558 seconds
+
+Optimistic Locking
+300 orders -> 88 seconds
+1500 orders ->  seconds
+3000 orders ->  seconds
