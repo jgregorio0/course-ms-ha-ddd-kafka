@@ -20,7 +20,6 @@ CREATE TABLE "payment".payments
     price       numeric(10, 2)           NOT NULL,
     created_at  TIMESTAMP WITH TIME ZONE NOT NULL,
     status      payment_status           NOT NULL,
-    version     integer                  NOT NULL,
     CONSTRAINT payments_pkey PRIMARY KEY (id)
 );
 
@@ -31,6 +30,7 @@ CREATE TABLE "payment".credit_entry
     id                  uuid           NOT NULL,
     customer_id         uuid           NOT NULL,
     total_credit_amount numeric(10, 2) NOT NULL,
+    version             integer        NOT NULL,
     CONSTRAINT credit_entry_pkey PRIMARY KEY (id)
 );
 
